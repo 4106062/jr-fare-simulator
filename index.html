@@ -1612,7 +1612,7 @@
             <button type="button" class="bevel menu-big-btn" id="btnMaint">メインテナンス</button>
             <button type="button" class="bevel menu-big-btn" id="btnEnd">終了</button>
           </div>
-          <p class="ver-note">バージョン：<span class="app-ver">Ver. 1.45</span>（更新日：<span class="app-updated">2026年11月29日</span>）― 2点を変更しました。①ふぁれすリンクを全区間対応にしました。会社線同士の接続など、ふぁれす側で1つのURLにまとめられない経路は、接続駅ごとに区切った複数リンクで表示します（例：福井→金沢は「福井→大聖寺」「大聖寺→金沢」）。ふぁれす側に駅データ自体がない区間（愛知環状鉄道の中間駅・加賀温泉・あいの風とやま鉄道の富山以東）は、理由を明示して未対応と表示します。②一括発券への追加を分かりやすくしました。各画面の結果のそばに「一括発券に追加」ボタンを置き（計算前は押せません）、追加すると「○件目として追加しました（現在○件・合計○○円）」と一括発券画面へのボタンを表示します。メインメニューと一括発券画面には追加のしかた（①計算 → ②一括発券に追加 → ③一括発券画面で発券）も表示します。運賃計算など他の機能は変わっていません。</p>
+          <p class="ver-note">バージョン：<span class="app-ver">Ver. 1.45</span>（更新日：<span class="app-updated">2026年11月29日</span>）― 2点を変更しました。①ふぁれすリンクを全区間対応にしました。会社線同士の接続など、ふぁれす側で1つのURLにまとめられない経路は、接続駅ごとに区切った複数リンクで表示します（例：福井→金沢は「福井→大聖寺」「大聖寺→金沢」）。ふぁれす側に駅データ自体がない区間（愛知環状鉄道の中間駅・加賀温泉・あいの風とやま鉄道の富山以東）は、理由を明示して未対応と表示します。②一括発券への追加を分かりやすくしました。各画面の結果のそばに「一括発券に追加」ボタンを置き（計算前は押せません）、追加すると「○件目として追加しました（現在○件・合計○○円）」と一括発券画面へのボタンを表示します。メインメニューと一括発券画面には追加のしかた（①計算 → ②一括発券に追加 → ③一括発券画面で発券）も表示します。運賃計算など他の機能は変わっていません。【GitHub版】画面下部の「全画面」ボタンで全画面表示ができます（対応ブラウザではブラウザの枠なしで表示し、非対応の環境では全画面風表示に切り替わります）。</p>
           <p class="menu-howto">一括発券の追加のしかた：<b>①</b> 各画面（乗車券・特急券・入場券・キロ数計算・乗車変更）で計算する → <b>②</b> 結果のそばの「一括発券に追加」を押す → <b>③</b> ここの「一括発券」ボタンで開く一括発券画面で、まとめて発券する。</p>
           <div class="queue-box" id="queueBox" hidden><h3>一括発券キュー（各画面の「一括発券に追加」で追加された件）</h3><ul id="queueList" style="margin:0;padding-left:20px;"></ul><button type="button" class="bevel" id="queueOpenBulk" style="min-height:42px;padding:0 16px;font-weight:900;margin-top:6px;">一括発券画面を開く</button></div>
         </div>
@@ -13096,5 +13096,50 @@
         if (sbVer) sbVer.title = "アプリのバージョン（更新日：" + APP_UPDATED + "）";
       })();
     </script>
+<style id="ghfsStyle">
+.gh-fs-btn{ background:#31597f; color:#fff; border:1px solid #1d4066; border-radius:3px; font-size:13px; font-weight:700; letter-spacing:.05em; padding:6px 18px; cursor:pointer; }
+.gh-fs-btn:active{ transform:translateY(1px); }
+body.ghfs-pseudo{ overflow:hidden; }
+body.ghfs-pseudo .machine{ position:fixed; inset:0; max-width:none; width:100%; height:100vh; height:100dvh; overflow:auto; z-index:3000; background:linear-gradient(180deg,#8ea6bb 0%,#71879e 45%,#5f748c 100%); }
+</style>
+<script id="ghfsScript">
+(function(){
+  function ready(fn){ if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded",fn); } else { fn(); } }
+  ready(function(){
+    var foot = document.querySelector(".machine-foot");
+    if(!foot || document.getElementById("ghFsBtn")) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "ghFsBtn";
+    btn.className = "gh-fs-btn";
+    btn.textContent = "全画面";
+    btn.setAttribute("aria-pressed","false");
+    foot.appendChild(btn);
+    var pseudo = false;
+    function update(){
+      var active = !!document.fullscreenElement || pseudo;
+      btn.textContent = active ? "全画面を終了" : "全画面";
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    }
+    function enterPseudo(){ pseudo = true; document.body.classList.add("ghfs-pseudo"); update(); }
+    function exitPseudo(){ pseudo = false; document.body.classList.remove("ghfs-pseudo"); update(); }
+    btn.addEventListener("click", function(){
+      if(document.fullscreenElement){ document.exitFullscreen(); return; }
+      if(pseudo){ exitPseudo(); return; }
+      var el = document.documentElement;
+      var req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if(req){
+        try{
+          var p = req.call(el);
+          if(p && p.catch){ p.catch(function(){ enterPseudo(); }); }
+        }catch(e){ enterPseudo(); }
+      } else { enterPseudo(); }
+    });
+    document.addEventListener("fullscreenchange", update);
+    document.addEventListener("webkitfullscreenchange", update);
+    update();
+  });
+})();
+</script>
   </body>
 </html>
