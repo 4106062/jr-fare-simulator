@@ -68,7 +68,7 @@
       /* ===== 端末フレーム ===== */
       .machine{ max-width:1280px; margin:0 auto; padding:10px 8px 26px; height:100vh; height:100dvh; box-sizing:border-box; display:flex; flex-direction:column; }
       /* ===== バージョン表示（常時表示） =====
-         採番：Ver. 1.（通し更新回数）。前版まで通し44回、本版で45回目。
+         採番：Ver. 1.（通し更新回数）。前版まで通し57回、本版で58回目。
          今後の更新では JS 側の APP_VERSION／APP_UPDATED と下記の表示文言を
          セットで上げること（JSが .app-ver／.app-updated を正として書き直す）。 */
       .sb-ver{
@@ -986,8 +986,9 @@
         font-family:inherit; background:#fff; box-shadow:inset 1px 1px 2px rgba(30,45,60,.25); max-width:100%;
       }
       .fx-row{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
-      .fx-disc-grid{ display:grid; grid-template-columns:1fr 1fr; gap:5px; }
+      .fx-disc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:5px; }
       .fx-disc-grid .fn-btn{ min-height:52px; }
+      @media (max-width:560px){ .fx-disc-grid{ grid-template-columns:1fr 1fr; } }
       .fx-tenkey-val{
         font-family:"IBM Plex Mono",monospace; font-size:30px; font-weight:700; text-align:right;
         background:#fff; border:1px solid #7c8b98; padding:4px 12px; min-height:52px;
@@ -1446,6 +1447,25 @@
       .otn-cand-badge.zai{ background:#00703c; }
       .otn-cand-badge.kan{ background:#b45a00; }
       .otn-cand-badge.kippu18{ background:#00579b; }
+      /* ===== ワンタッチ通常 乗車変更（画面内で完結する乗変） ===== */
+      .otn-chg-box{ border:2px solid #b45a00; background:linear-gradient(180deg,#fff6df,#ffedb8); }
+      .otn-chg-box .fx-cap{ color:#8a4a00; }
+      .otn-chg-orig{ background:#fff; border:1px solid #8b9aa7; padding:8px 10px; margin:0 0 8px; }
+      .otn-chg-orig table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+      .otn-chg-orig td{ padding:4px 2px; border-bottom:1px solid #d5d9dd; font-weight:700; vertical-align:top; }
+      .otn-chg-orig td.r{ text-align:right; font-family:"IBM Plex Mono",monospace; font-weight:700; white-space:nowrap; }
+      .otn-chg-orig tr.total td{ border-bottom:none; border-top:2px solid var(--ink); font-weight:900; }
+      .otn-chg-btns{ display:flex; gap:6px; flex-wrap:wrap; }
+      .otn-chg-btns button{ flex:1 1 150px; min-height:48px; font-weight:900; font-size:14.5px; }
+      .otn-chg-btns .otn-chg-issue{ background:linear-gradient(180deg,#4aa3e0,#2f7fc4); color:#fff; border-color:#1d5a8f; }
+      .otn-diff{ margin-top:10px; padding:10px 13px 12px; border:2px solid #5d6d7a; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+      .otn-diff.collect{ background:#fdecea; border-color:#b00020; }
+      .otn-diff.refund{ background:#e8f6ec; border-color:#1d7a3a; }
+      .otn-diff.none{ background:#eef2f4; border-color:#5d6d7a; }
+      .otn-diff .d-cap{ font-size:14.5px; font-weight:900; letter-spacing:.06em; }
+      .otn-diff .d-sub{ font-size:12.5px; font-weight:700; margin-top:2px; line-height:1.6; }
+      .otn-diff .d-val{ font-family:"IBM Plex Mono",monospace; font-weight:700; font-size:40px; line-height:1; white-space:nowrap; }
+      .otn-diff .d-val small{ font-size:20px; }
       .route-via-row.sel{ background:var(--cyan); }
       /* 経路候補リスト（最大15件）はスクロールで全件たどれるようにする */
       #raCandidates, #otnCandidates{ max-height:430px; overflow-y:auto; padding-right:2px; }
@@ -1506,6 +1526,99 @@
       .preset-editor-btns button{ font-size:14px; font-weight:700; padding:8px 18px; cursor:pointer; }
       #presetSave{ background:#31597f; color:#fff; border:1px solid #1d4066; }
       .preset-err{ color:#b00020; font-size:13px; font-weight:700; margin:8px 0 0; }
+
+      /* ===== カナ入力ボタンの拡大（2026-11-29 追補） =====
+         カナ検索（駅名ピッカー／共通カナ検索オーバーレイ）のカナ表キーを、
+         従来（高さ35px・文字16px）から大幅に大きくして押しやすくする。
+         濁点・小文字・クリア等の機能キーも合わせて高くする。
+         縦に長くなる分はページ全体のスクロールでまかなう
+         （従来方針どおり、収めるために縮小はしない）。
+         「大きく」表示（.font-big）は新しい通常サイズよりさらに大きく保つ。 */
+      .kana-btn{ min-height:60px; font-size:24px; }
+      .ks-right .kana-btn{ min-height:54px; font-size:22px; font-weight:900; }
+      .kana-fn button{ min-height:52px; font-size:15px; }
+      .ks-right .kana-fn{ gap:5px; margin:6px; }
+      .ks-right .kana-fn button{ min-height:52px; font-size:15.5px; }
+      .kana-search.font-big .ks-right .kana-btn{ min-height:68px; font-size:27px; }
+      @media (max-width:640px){
+        .ks-right .kana-btn{ min-height:48px; font-size:20px; }
+        #kanaOverlay .ks-right .kana-btn{ min-height:48px; font-size:20px; }
+        .ks-right .kana-fn button{ min-height:48px; }
+      }
+
+      /* ===== 読み欄の統合（2026-11-29 追補） =====
+         キーボード入力表示とカナ入力表示を1つの欄にまとめる。
+         カナ表で入れた読みも、キーボードで打った読みも、同じ
+         「読み」欄（入力欄そのもの）に表示される。 */
+      .merged-reading{
+        flex:1 1 130px; min-width:0;
+        background:#fff; border:1px solid #7c8b98;
+        box-shadow:inset 1px 1px 2px rgba(30,45,60,.3);
+        padding:5px 10px 7px;
+      }
+      .merged-reading label{
+        display:block; font-size:11px; font-weight:900; letter-spacing:.06em;
+        color:var(--label-blue); margin:0 0 1px;
+      }
+      .merged-reading input{
+        width:100%; border:none; background:transparent; box-shadow:none;
+        font-family:inherit; font-size:21px; font-weight:900; letter-spacing:.07em;
+        color:var(--ink); padding:0; min-height:30px;
+      }
+      .merged-reading input::placeholder{
+        color:rgba(20,24,28,.42); font-size:14.5px; font-weight:700; letter-spacing:0;
+      }
+      .merged-hint{ margin:0 0 7px; }
+      .kana-search.font-big .merged-reading input{ font-size:25px; min-height:36px; }
+
+      /* ===== カナ検索：説明文は下へ・画面内に収める（Ver. 1.48／1.49で候補一覧は元の表示に復帰） =====
+         ・候補駅の一覧は Ver. 1.48 で一時1列表示にしたが、Ver. 1.49 で
+           元の表示（レベル切替・地方ボタンは左の縦カラム、候補駅は
+           複数列グリッド）に戻した。経路検索画面のカナ検索も候補＋
+           カナ入力の横並びに戻した（狭幅では従来どおり縦積み）。
+         ・読みの説明文（.merged-hint）はカナ入力の一番下へ移動する
+           （DOMの並べ替えはJS側の振り分け処理で行う）。
+         ・カナ表は画面の高さに合わせてキーの高さを自動調整し、
+           スクロールなしで全キーが画面内に収まるようにする
+           （最低30px／最大54px。「大きく」表示も同じ考え方で調整）。
+         ・「発駅を選んでください」等の短い対象案内（#ksSTarget）は
+           1行に収める（JS側で短い案内のときだけ .ks-one-line を付ける）。 */
+      #ksSTarget.ks-one-line{ white-space:nowrap; }
+      /* ===== カナ検索：見出しと対象案内をまとめて1行に（Ver. 1.50） =====
+         「カナ検索」の見出しと「発駅を選んでください」等の対象案内を、
+         別々の行に積まず「カナ検索　発駅を選んでください」の形で同じ
+         1行に並べる。振り分けJSが .ks-title と #ksSTarget を
+         .ks-title-line で包む。短い案内は折り返さず1行に収め、
+         長い案内は見出しの横から始めて案内側の欄の中でだけ折り返す。 */
+      .ks-title-line{ display:flex; align-items:baseline; gap:12px; flex-wrap:nowrap; margin:0 0 5px; }
+      .ks-title-line .ks-title{ margin:0; flex:0 0 auto; }
+      .ks-title-line #ksSTarget{ margin:0; flex:1 1 auto; min-width:0; }
+      .ks-title-line #ksSTarget.ks-one-line{ white-space:nowrap; }
+      .merged-hint{ margin:10px 0 2px; }
+      .ks-right .kana-btn{
+        min-height:40px;
+        min-height:clamp(30px, calc((100dvh - 580px) / 10), 54px);
+        font-size:20px;
+        font-size:clamp(16px, calc((100dvh - 380px) / 25), 22px);
+      }
+      .ks-right .kana-fn button{ min-height:44px; }
+      .kana-search.font-big .ks-right .kana-btn{
+        min-height:48px;
+        min-height:clamp(36px, calc((100dvh - 520px) / 10), 68px);
+      }
+      @media (max-width:640px){
+        .ks-right .kana-btn{
+          min-height:36px;
+          min-height:clamp(28px, calc((100dvh - 560px) / 10), 44px);
+          font-size:17px;
+        }
+        #kanaOverlay .ks-right .kana-btn{
+          min-height:36px;
+          min-height:clamp(28px, calc((100dvh - 560px) / 10), 44px);
+          font-size:17px;
+        }
+        .ks-right .kana-fn button{ min-height:42px; }
+      }
     </style>
   </head>
   <body>
@@ -1516,11 +1629,11 @@
         <div class="menubar" aria-hidden="true">
           <span>自動登録設定(<u>O</u>)</span>
           <span>端末種別(<u>T</u>)</span>
-          <span class="mb-right" id="mbScreenName">画面：メインメニュー</span><span class="mb-ver app-ver" title="アプリのバージョン">Ver. 1.45</span>
+          <span class="mb-right" id="mbScreenName">画面：メインメニュー</span><span class="mb-ver app-ver" title="アプリのバージョン">Ver. 1.58</span>
         </div>
 
         <!-- ツールバー -->
-        <div class="toolbar" role="toolbar" aria-label="Fキー（23キー）">
+        <div class="toolbar" role="toolbar" aria-label="Fキー（24キー）">
           <button type="button" class="tb-btn " data-act="info" data-name="ﾒﾆｭｰ">ﾒﾆｭｰ</button>
           <button type="button" class="tb-btn " data-act="info" data-name="営試">営試</button>
           <button type="button" class="tb-btn " data-act="info" data-name="回復">回復</button>
@@ -1544,6 +1657,7 @@
           <button type="button" class="tb-btn" data-act="info" data-name="保持">保持</button>
           <button type="button" class="tb-btn js-release">開放</button>
           <button type="button" class="tb-btn" data-act="info" data-name="発信">発信</button>
+          <button type="button" class="tb-btn" id="fkCalc" aria-haspopup="dialog" title="電卓を開く／閉じる">電卓</button>
         </div>
         <div class="subbar" aria-label="上部ステータス">
           <div class="status-fields">
@@ -1612,7 +1726,7 @@
             <button type="button" class="bevel menu-big-btn" id="btnMaint">メインテナンス</button>
             <button type="button" class="bevel menu-big-btn" id="btnEnd">終了</button>
           </div>
-          <p class="ver-note">バージョン：<span class="app-ver">Ver. 1.45</span>（更新日：<span class="app-updated">2026年11月29日</span>）― 2点を変更しました。①ふぁれすリンクを全区間対応にしました。会社線同士の接続など、ふぁれす側で1つのURLにまとめられない経路は、接続駅ごとに区切った複数リンクで表示します（例：福井→金沢は「福井→大聖寺」「大聖寺→金沢」）。ふぁれす側に駅データ自体がない区間（愛知環状鉄道の中間駅・加賀温泉・あいの風とやま鉄道の富山以東）は、理由を明示して未対応と表示します。②一括発券への追加を分かりやすくしました。各画面の結果のそばに「一括発券に追加」ボタンを置き（計算前は押せません）、追加すると「○件目として追加しました（現在○件・合計○○円）」と一括発券画面へのボタンを表示します。メインメニューと一括発券画面には追加のしかた（①計算 → ②一括発券に追加 → ③一括発券画面で発券）も表示します。運賃計算など他の機能は変わっていません。【GitHub版】画面下部の「全画面」ボタンで全画面表示ができます（対応ブラウザではブラウザの枠なしで表示し、非対応の環境では全画面風表示に切り替わります）。</p>
+          <p class="ver-note">バージョン：<span class="app-ver">Ver. 1.58</span>（更新日：<span class="app-updated">2026年11月29日</span>）― 経路検索などの重さ（処理待ち）を改善し、Fキーに「電卓」を追加しました。経路探索の計算方法を、全駅を毎回なめ直す方式からヒープ（優先度付きキュー）方式に置き換え、1回の探索が数秒から数ミリ秒になりました。経路検索の候補生成・新幹線経由／在来線経由／18切符の経路探索・経由路線を指定した探索・ワンタッチ通常の経路自動検索など、探索を使う処理すべてが対象です。あわせて、カナ検索で読みを入力するたびに行っていた全駅分の読みの変換も、最初に1回だけ行う方式に変えました。出てくる経路・キロ数・運賃の計算結果は従来と変わりません。電卓は上部Fキー列の右端にある「電卓」を押すと開き、四則演算（＋・−・×・÷）の連続計算、％、符号の反転（±）、1字消去ができます。キーボードの数字キーや Enter（＝計算）でも入力でき、Esc または「×」で閉じます。【GitHub版】画面下部の「全画面」ボタンで全画面表示ができます（対応ブラウザではブラウザの枠なしで表示し、非対応の環境では全画面風表示に切り替わります）。</p>
           <p class="menu-howto">一括発券の追加のしかた：<b>①</b> 各画面（乗車券・特急券・入場券・キロ数計算・乗車変更）で計算する → <b>②</b> 結果のそばの「一括発券に追加」を押す → <b>③</b> ここの「一括発券」ボタンで開く一括発券画面で、まとめて発券する。</p>
           <div class="queue-box" id="queueBox" hidden><h3>一括発券キュー（各画面の「一括発券に追加」で追加された件）</h3><ul id="queueList" style="margin:0;padding-left:20px;"></ul><button type="button" class="bevel" id="queueOpenBulk" style="min-height:42px;padding:0 16px;font-weight:900;margin-top:6px;">一括発券画面を開く</button></div>
         </div>
@@ -1762,6 +1876,12 @@
               </div>
 
               <div class="err-msg" id="errMsg" role="alert" tabindex="-1"></div>
+
+              <!-- 「初めから」ボタン：入力を最初からやり直す（非表示のクリアと同じ処理） -->
+              <div class="actionbar">
+                <button type="button" class="btn-reset" id="startOverBtn">初めから<br />（入力をクリア）</button>
+                <p class="cnt-note" style="margin:0;align-self:center;">「初めから」を押すと、発駅・着駅・経由・人数・乗車日などの入力をすべて消して、最初から入力し直せます。</p>
+              </div>
 
               <!-- 発売／クリア／発信は写真の左パネルには無い。Fキー（発売・開放）・GBと
                    プログラム的な呼出のために非表示で保持する -->
@@ -1952,12 +2072,28 @@
                     <div class="fx-disc-grid" id="fxDiscGrid">
                       <button type="button" class="fn-btn" data-disc="none">割引なし<small>通常運賃</small></button>
                       <button type="button" class="fn-btn" data-disc="gaku">学割<small>2割引・101km以上</small></button>
-                      <button type="button" class="fn-btn" data-disc="jipangu2">ジパング<small>2割引</small></button>
-                      <button type="button" class="fn-btn" data-disc="jipangu3">ジパング<small>3割引</small></button>
+                      <button type="button" class="fn-btn" data-disc="shinsho">身体障害者<small>単独・5割引・101km以上</small></button>
+                      <button type="button" class="fn-btn" data-disc="shintaiH">身体障害者<small>介護者付本人・5割引</small></button>
+                      <button type="button" class="fn-btn" data-disc="shintaiK">身体障害者<small>介護者・5割引</small></button>
+                      <button type="button" class="fn-btn" data-disc="chitekiT">知的障害者<small>単独・5割引・101km以上</small></button>
+                      <button type="button" class="fn-btn" data-disc="chitekiH">知的障害者<small>介護者付本人・5割引</small></button>
+                      <button type="button" class="fn-btn" data-disc="chitekiK">知的障害者<small>介護者・5割引</small></button>
+                      <button type="button" class="fn-btn" data-disc="seishinT">精神障害者<small>単独（健割）・5割引・101km以上</small></button>
+                      <button type="button" class="fn-btn" data-disc="seishinH">精神障害者<small>介護者付本人（福割）・5割引</small></button>
+                      <button type="button" class="fn-btn" data-disc="seishinK">精神障害者<small>介護者（付割）・5割引</small></button>
+                      <button type="button" class="fn-btn" data-disc="hikyu">被救護者割引<small>5割引</small></button>
                       <button type="button" class="fn-btn" data-disc="wheel">車椅子割引<small>5割引・介護者同額</small></button>
-                      <button type="button" class="fn-btn" data-disc="share">株主優待<small>1割引</small></button>
+                      <button type="button" class="fn-btn" data-disc="jipangu2">ジパング<small>2割引・101km以上</small></button>
+                      <button type="button" class="fn-btn" data-disc="jipangu3">ジパング<small>3割引・101km以上</small></button>
+                      <button type="button" class="fn-btn" data-disc="kyujitsu05">大人の休日<small>ミドル・0.5割引・101km以上</small></button>
+                      <button type="button" class="fn-btn" data-disc="kyujitsu30">大人の休日<small>ジパング・3割引・101km以上</small></button>
+                      <button type="button" class="fn-btn" data-disc="share">株主優待<small>JR東海1枚・1割引</small></button>
+                      <button type="button" class="fn-btn" data-disc="shareT2">株主優待<small>JR東海2枚・2割引</small></button>
+                      <button type="button" class="fn-btn" data-disc="shareE4">株主優待<small>JR東日本・4割引</small></button>
+                      <button type="button" class="fn-btn" data-disc="share5">株主優待<small>JR西日本・5割引</small></button>
+                      <button type="button" class="fn-btn" data-disc="shain">社員割引<small>購入券・5割引</small></button>
                     </div>
-                    <p class="cnt-note">割引は大人のJR運賃に適用します（通過連絡の社線運賃には適用しません）。学割のみ101km以上の条件付きです。往復割引（片道601km以上・1割引）とは併用せず、割引が適用される場合はそちらが優先されます。小児運賃は従来どおり大人通常運賃の半額が基準です。</p>
+                    <p class="cnt-note">割引は大人のJR運賃に適用します（通過連絡の社線運賃には適用しません）。学割・障害者単独割引・ジパング倶楽部・大人の休日倶楽部は片道101km以上の区間に適用されます（介護者付本人・介護者は距離制限なし）。往復割引（片道601km以上・1割引）とは併用せず、割引が適用される場合はそちらが優先されます。小児運賃は従来どおり大人通常運賃の半額が基準です。戦傷病者・自衛隊・在日米軍などの後払扱いは割引ではなく「後払」で扱います。割引種別と割引率は<a href="https://mars.saloon.jp/discount01.shtml" target="_blank" rel="noopener">マルス券の割引印章（mars.saloon.jp）</a>によります。</p>
                     <div class="fx-row" style="margin-top:8px;"><button type="button" class="bevel" id="fxDiscClose" style="min-height:44px;padding:0 16px;font-weight:900;">← 戻る（フルキーへ）</button><span class="cnt-note" style="margin:0;">割引を選ぶと自動でフルキーに戻ります。Escでも戻れます。</span></div>
                   </div>
                   <div class="fx-panel" id="fxAccountPanel" hidden>
@@ -2002,16 +2138,13 @@
                         <p class="target-hint" id="targetHint">いま選んでいるのは <b class="c-from">出発駅</b> です</p>
                         <div class="ks-row">
                           <span class="ks-chip">駅名</span>
-                          <div class="kana-display" aria-live="polite">
-                            <span class="kd-val empty" id="kanaDisplay">駅名の読みを入力</span>
+                          <div class="merged-reading">
+                            <label for="kanaInput">読み（カナ表・キーボード共通）</label>
+                            <input id="kanaInput" type="text" autocomplete="off" placeholder="駅名の読みを入力（例：とうきょう）" aria-describedby="kanaInputHint" />
                           </div>
                           <button type="button" class="ks-btn" id="kanaBack">1文字訂正</button>
                         </div>
-                        <div class="kb-input-row">
-                          <label for="kanaInput">キーボードで読みを入力（かな・カナのみ）</label>
-                          <input id="kanaInput" type="text" autocomplete="off" placeholder="例：とうきょう" aria-describedby="kanaInputHint" />
-                          <p class="cnt-note" id="kanaInputHint">ここに読みを打つと候補が絞り込まれます。入力後に <kbd>Enter</kbd> を押すと候補の先頭へ移動し、矢印キーと <kbd>Enter</kbd> で駅を選べます。右のカナ表でも入力できます。</p>
-                        </div>
+                        <p class="cnt-note merged-hint" id="kanaInputHint">カナ表で選んでも、キーボードで打っても、読みは上の1つの欄に入ります（かな・カナのみ）。入力すると候補が絞り込まれます。入力後に <kbd>Enter</kbd> を押すと候補の先頭へ移動し、矢印キーと <kbd>Enter</kbd> で駅を選べます。</p>
                         <div class="ks-row">
                           <span class="ks-chip">ガイド番号</span>
                           <span class="ks-guide-no clickable" id="candCount" data-nf="guide" tabindex="0" role="button" aria-label="ガイド番号を数字入力で入力" style="cursor:pointer;">―</span>
@@ -2221,7 +2354,7 @@
                 <div class="adm-refund-bar" id="admRefundBar" hidden></div>
                 <div class="err-msg" id="admErr" role="alert" tabindex="-1"></div>
                 <div class="actionbar">
-                  <button type="button" class="btn-reset" id="admReset">クリア<br />（はじめから）</button>
+                  <button type="button" class="btn-reset" id="admReset">初めから<br />（入力をクリア）</button>
                   <button type="button" class="btn-calc" id="admCalc">発売 ― 金額を計算する<small>大人140円×人数＋小児70円×人数</small></button>
                   <button type="button" class="btn-send" id="admSendBtn" disabled>一括発券に追加<small>この計算結果を一括発券キューへ（マルスの「予約 → 発信」と同じ）。計算すると押せます</small></button>
                 </div>
@@ -2398,6 +2531,7 @@
                 <button type="button" class="seg-btn" id="raShinNo" aria-pressed="false">利用しない</button>
               </div>
               <button type="button" class="bevel" id="raShow" style="min-height:46px;padding:0 18px;font-weight:900;">経路候補を表示</button>
+              <button type="button" class="bevel" id="raReset" style="min-height:46px;padding:0 18px;font-weight:900;color:var(--jr-red);border-color:var(--jr-red);">初めから（経由駅・条件をクリア）</button>
             </div>
             <div class="fld-row" style="margin-top:6px;">
               <span class="fld-label" style="min-width:86px;">経路条件</span>
@@ -2485,7 +2619,7 @@
                 </div>
                 <div class="err-msg" id="exErr" role="alert" tabindex="-1"></div>
                 <div class="actionbar">
-                  <button type="button" class="btn-reset" id="exReset">クリア<br />（はじめから）</button>
+                  <button type="button" class="btn-reset" id="exReset">初めから<br />（入力をクリア）</button>
                   <button type="button" class="btn-calc" id="exCalc">発売 ― 特急料金を計算する<small>Ctrl+Enter でも計算できます</small></button>
                   <button type="button" class="btn-send" id="exSendBtn" disabled>一括発券に追加<small>この計算結果を一括発券キューへ（マルスの「予約 → 発信」と同じ）。計算すると押せます</small></button>
                 </div>
@@ -2658,10 +2792,10 @@
                 <p class="cnt-note" id="bulkEmptyNote">キューは空です。追加のしかた：① 各要求画面（乗車券・特急券・入場券・キロ数計算・乗車変更）で計算する → ② 結果のそばにある「一括発券に追加」を押す → ③ この画面に戻って「発券」する、の3手順です。（マルスの操作種別「予約」→「発信」でも同じ追加ができます。一件操作（Fキー「開始」→「終了」）の中で追加するのがマルスの手順ですが、一件操作中でなくても追加できます。）</p>
                 <div class="amount-panel" style="margin-top:10px;">
                   <div>
-                    <div class="a-cap">合計金額（1回の支払い）</div>
+                    <div class="a-cap" id="bulkTotalCap">合計金額（1回の支払い）</div>
                     <div class="a-sub" id="bulkTotalSub">0件 ／ 支払方法：現金</div>
                   </div>
-                  <div class="a-val"><small>¥</small><span id="bulkTotalVal">0</span></div>
+                  <div class="a-val"><small id="bulkTotalCur">¥</small><span id="bulkTotalVal">0</span></div>
                 </div>
                 <p class="cnt-note">キーボード：一括発券画面では <kbd>↑</kbd><kbd>↓</kbd> でキューの選択移動、<kbd>Delete</kbd> で選択中の1件を削除、<kbd>Ctrl</kbd>+<kbd>Enter</kbd>／<kbd>F9</kbd> で発券、<kbd>Esc</kbd> でメインメニューへ戻ります。</p>
               </div>
@@ -2672,10 +2806,10 @@
                   <div id="bulkHistory" hidden>
                     <div class="amount-panel">
                       <div>
-                        <div class="a-cap">発券合計（支払い済み）</div>
+                        <div class="a-cap" id="bulkHistCap">発券合計（支払い済み）</div>
                         <div class="a-sub" id="bulkHistSub"></div>
                       </div>
-                      <div class="a-val"><small>¥</small><span id="bulkHistTotal">0</span></div>
+                      <div class="a-val"><small id="bulkHistCur">¥</small><span id="bulkHistTotal">0</span></div>
                     </div>
                     <div id="bulkHistoryList"></div>
                   </div>
@@ -2826,11 +2960,23 @@
                   </div>
                   <p class="cnt-note" id="otnRouteInfo" style="margin-top:6px;"></p>
                 </div>
+                <div class="fx-box otn-chg-box" id="otnChangeBox" hidden>
+                  <p class="fx-cap">乗車変更モード（ワンタッチ通常）― 原券はこの画面で計算した乗車券です</p>
+                  <div class="otn-chg-orig" id="otnChangeOrigBody"></div>
+                  <p class="cnt-note" id="otnChangeInfo" style="margin:0 0 8px;">変更後の区間・経由・乗車日・人数・割引などを直して「乗変発券」を押すと、変更後の運賃と原券との差額を表示します。差額の払戻しに手数料はかかりません。</p>
+                  <div class="otn-chg-btns">
+                    <button type="button" class="bevel otn-chg-issue" id="otnChangeCalc">乗変発券 ― 差額を計算する</button>
+                    <button type="button" class="bevel" id="otnChangeRecapture">原券を再記録</button>
+                    <button type="button" class="bevel" id="otnChangeCancel">乗変を中止</button>
+                  </div>
+                </div>
                 <div class="err-msg" id="otnErr" role="alert" tabindex="-1"></div>
                 <div class="actionbar">
-                  <button type="button" class="btn-reset" id="otnReset">クリア<br />（はじめから）</button>
+                  <button type="button" class="btn-reset" id="otnReset">初めから<br />（入力をクリア）</button>
                   <button type="button" class="btn-calc" id="otnCalc">発売 ― 運賃を計算する<small>ふぁれす式データ（駅・線区・営業キロ）で計算</small></button>
+                  <button type="button" class="btn-send" id="otnSendBtn" disabled>一括発券に追加<small>この計算結果を一括発券キューへ（マルスの「予約 → 発信」と同じ）。計算すると押せます</small></button>
                 </div>
+                <div class="bulk-added-note" id="baNoteOtn" hidden><span class="ba-msg"></span><button type="button" class="bevel ba-go">一括発券画面へ</button></div>
               </div>
               <div class="panel">
                 <div class="result-head">
@@ -2846,10 +2992,17 @@
                       </div>
                       <div class="a-val"><small>¥</small><span id="otnAmountVal">0</span></div>
                     </div>
+                    <div class="otn-diff none" id="otnDiffPanel" hidden>
+                      <div>
+                        <div class="d-cap" id="otnDiffCap">乗車変更 差額</div>
+                        <div class="d-sub" id="otnDiffSub"></div>
+                      </div>
+                      <div class="d-val"><small id="otnDiffCur">¥</small><span id="otnDiffVal">0</span></div>
+                    </div>
                     <div class="ticket" aria-label="発券イメージ">
                       <div class="ticket-head">
                         <span class="t-type">乗 車 券</span>
-                        <span class="t-tag">ワンタッチ通常</span>
+                        <span class="t-tag" id="otnTkTag">ワンタッチ通常</span>
                       </div>
                       <div class="ticket-body">
                         <div class="ticket-route">
@@ -2869,6 +3022,7 @@
                           <div class="cell"><div class="k">人数</div><div class="v" id="otnTkPax">―</div></div>
                           <div class="cell"><div class="k">種類</div><div class="v" id="otnTkKind">―</div></div>
                           <div class="cell"><div class="k">使用日（乗車日）</div><div class="v" id="otnTkUseDate">―</div></div>
+                          <div class="cell" id="otnTkOrigCell" hidden><div class="k">原券発行日</div><div class="v" id="otnTkOrigDate">―</div></div>
                           <div class="cell"><div class="k">支払方法</div><div class="v" id="otnTkPay">現金</div></div>
                         </div>
                         <span class="via-line" id="otnTkMemo"></span>
@@ -2902,72 +3056,73 @@
               <div class="right-panel">
                 <div id="otnViewFull">
                   <div class="fn-grid" id="otnFnGrid" aria-label="ワンタッチ通常 フルキー">
-                    <button type="button" class="fn-btn" data-ofx="date" data-off="0">本 日</button>
-                    <button type="button" class="fn-btn" data-ofx="date" data-off="1">明 日</button>
-                    <button type="button" class="fn-btn" data-ofx="date" data-off="2">明後日</button>
-                    <button type="button" class="fn-btn" data-ofx="date" data-off="30">1ヶ月後</button>
-                    <button type="button" class="fn-btn" data-ofx="carry" aria-pressed="false">項目引継<small>次へ引き継ぐ</small></button>
+                    <button type="button" class="fn-btn" data-ofx="date" data-off="0">本日<small data-odate="0">日付</small></button>
+                    <button type="button" class="fn-btn" data-ofx="date" data-off="1">明日<small data-odate="1">日付</small></button>
+                    <button type="button" class="fn-btn" data-ofx="date" data-off="2">明後日<small data-odate="2">日付</small></button>
+                    <button type="button" class="fn-btn" data-ofx="date" data-off="30">1ヶ月後<small data-odate="30">日付</small></button>
                     <button type="button" class="fn-btn" data-ofx="calendar">カレンダー<small>日付入力</small></button>
+                    <button type="button" class="fn-btn" data-ofx="carry" aria-pressed="false">項目引続<small>次へ引き継ぐ</small></button>
 
-                    <button type="button" class="fn-btn" data-ofx="adult" data-n="1">大人 1</button>
-                    <button type="button" class="fn-btn" data-ofx="adult" data-n="2">大人 2</button>
-                    <button type="button" class="fn-btn" data-ofx="adult" data-n="3">大人 3</button>
-                    <button type="button" class="fn-btn" data-ofx="adult" data-n="4">大人 4</button>
+                    <button type="button" class="fn-btn" data-ofx="adult" data-n="1">大人1</button>
+                    <button type="button" class="fn-btn" data-ofx="adult" data-n="2">大人2</button>
+                    <button type="button" class="fn-btn" data-ofx="adult" data-n="3">大人3</button>
+                    <button type="button" class="fn-btn" data-ofx="adult" data-n="4">大人4</button>
                     <button type="button" class="fn-btn" data-ofx="adult-input">大人<small>人数入力</small></button>
                     <button type="button" class="fn-btn" data-ofx="child-input">小児<small>人数入力</small></button>
 
-                    <button type="button" class="fn-btn" data-ofx="account">口座内容<small>案内</small></button>
-                    <button type="button" class="fn-btn" data-ofx="route-auto">経路自動<small>検索</small></button>
-                    <button type="button" class="fn-btn" data-ofx="mr">MRルート<small>入力</small></button>
-                    <button type="button" class="fn-btn" data-ofx="via-out">往路経由<small>入力</small></button>
-                    <button type="button" class="fn-btn" data-ofx="via-ret">復路経由<small>入力</small></button>
-                    <button type="button" class="fn-btn" data-ofx="candidates">経路候補<small>表示</small></button>
+                    <button type="button" class="fn-btn" data-ofx="mr">MR<small>ルート入力</small></button>
+                    <button type="button" class="fn-btn" data-ofx="pri-zai">在線優先<small>自動経路</small></button>
+                    <button type="button" class="fn-btn" data-ofx="pri-kan">幹線優先<small>自動経路</small></button>
+                    <button type="button" class="fn-btn" data-ofx="pri-18">18切符<small>自動経路</small></button>
+                    <button type="button" class="fn-btn" data-ofx="candidates">経路候補<small>入力</small></button>
+                    <button type="button" class="fn-btn" data-ofx="via-out">往路経路<small>入力</small></button>
 
-                    <button type="button" class="fn-btn" data-ofx="slot" data-n="1">経 1</button>
-                    <button type="button" class="fn-btn" data-ofx="slot" data-n="2">経 2</button>
-                    <button type="button" class="fn-btn" data-ofx="slot" data-n="3">経 3</button>
-                    <button type="button" class="fn-btn" data-ofx="slot" data-n="4">経 4</button>
-                    <button type="button" class="fn-btn" data-ofx="slot" data-n="5">経 5</button>
-                    <button type="button" class="fn-btn" data-ofx="slot" data-n="6">経 6</button>
+                    <button type="button" class="fn-btn" data-ofx="slot" data-n="1">経1</button>
+                    <button type="button" class="fn-btn" data-ofx="slot" data-n="2">経2</button>
+                    <button type="button" class="fn-btn" data-ofx="slot" data-n="3">経3</button>
+                    <button type="button" class="fn-btn" data-ofx="slot" data-n="4">経4</button>
+                    <button type="button" class="fn-btn" data-ofx="slot" data-n="5">経5</button>
+                    <button type="button" class="fn-btn" data-ofx="via-ret">復路経路<small>入力</small></button>
 
-                    <button type="button" class="fn-btn" data-ofx="pri-kan">新幹線<small>幹線優先</small></button>
-                    <button type="button" class="fn-btn" data-ofx="pri-zai">在来線<small>在来優先</small></button>
-                    <button type="button" class="fn-btn" data-ofx="pri-18">18切符<small>青春18きっぷ</small></button>
-                    <button type="button" class="fn-btn" data-ofx="slot" data-n="7">経 7</button>
-                    <button type="button" class="fn-btn" data-ofx="slot" data-n="8">経 8</button>
-                    <button type="button" class="fn-btn" data-ofx="slot" data-n="9">経 9</button>
-                    <button type="button" class="fn-btn" data-ofx="via-clear">経由<small>クリア</small></button>
+                    <button type="button" class="fn-btn" data-ofx="from-kana">単駅指定<small>発駅</small></button>
+                    <button type="button" class="fn-btn" data-ofx="to-kana">単駅指定<small>着駅</small></button>
+                    <button type="button" class="fn-btn" data-ofx="slot" data-n="6">経6</button>
+                    <button type="button" class="fn-btn" data-ofx="slot" data-n="7">経7</button>
+                    <button type="button" class="fn-btn" data-ofx="slot" data-n="8">経8</button>
+                    <button type="button" class="fn-btn" data-ofx="slot" data-n="9">経9</button>
 
-                    <button type="button" class="fn-btn" data-ofx="oneway">片 道</button>
-                    <button type="button" class="fn-btn" data-ofx="round">往 復</button>
-                    <button type="button" class="fn-btn" data-ofx="from-kana">発駅<small>カナ検索</small></button>
-                    <button type="button" class="fn-btn" data-ofx="to-kana">着駅<small>カナ検索</small></button>
-                    <button type="button" class="fn-btn" data-ofx="memo">行先事項<small>入力</small></button>
-                    <button type="button" class="fn-btn" data-ofx="extra">付帯項目<small>入力</small></button>
+                    <button type="button" class="fn-btn" data-ofx="oneway">片道</button>
+                    <button type="button" class="fn-btn" data-ofx="round">往復</button>
+                    <button type="button" class="fn-btn" data-ofx="child" data-n="1">小児1</button>
+                    <button type="button" class="fn-btn" data-ofx="child" data-n="2">小児2</button>
+                    <button type="button" class="fn-btn" data-ofx="child" data-n="3">小児3</button>
+                    <button type="button" class="fn-btn" data-ofx="child" data-n="4">小児4</button>
 
-                    <button type="button" class="fn-btn" data-ofx="child" data-n="1">小児 1</button>
-                    <button type="button" class="fn-btn" data-ofx="child" data-n="2">小児 2</button>
-                    <button type="button" class="fn-btn" data-ofx="child" data-n="3">小児 3</button>
-                    <button type="button" class="fn-btn" data-ofx="child" data-n="4">小児 4</button>
-                    <button type="button" class="fn-btn" data-ofx="tab-num">数字入力<small>テンキーを開く</small></button>
-                    <button type="button" class="fn-btn" data-ofx="tab-station">駅 名<small>パネルを開く</small></button>
-
-                    <button type="button" class="fn-btn" data-ofx="reset">クリア<small>はじめから</small></button>
-                    <button type="button" class="fn-btn" data-ofx="route-clear">経路<small>クリア</small></button>
-                    <button type="button" class="fn-btn" data-ofx="swap">発着<small>入替</small></button>
-                    <button type="button" class="fn-btn" data-ofx="pay-later" aria-pressed="false">後払種別<small>入力</small></button>
-                    <button type="button" class="fn-btn blue" data-ofx="calc">発 売<small>計算する</small></button>
-                    <button type="button" class="fn-btn" data-ofx="pay-cycle">支払方法<small id="otnPayLabel">現金</small></button>
-
-                    <button type="button" class="fn-btn blue preset-cfg" data-preset-settings="otn">内蔵経路<small>設定（経1〜経9）</small></button>
+                    <button type="button" class="fn-btn" data-ofx="change">乗車変更<small id="otnChangeBtnSub">原券を記録して差額表示</small></button>
+                    <button type="button" class="fn-btn" data-ofx="orig-date">原券発行日<small>指定</small></button>
                     <div class="fn-empty" aria-hidden="true"></div>
                     <div class="fn-empty" aria-hidden="true"></div>
+                    <button type="button" class="fn-btn blue" data-ofx="calc-km">金額入力<small>自社完結</small></button>
+                    <button type="button" class="fn-btn" data-ofx="calc-km-other">金額入力<small>他社線</small></button>
+
+                    <button type="button" class="fn-btn" data-ofx="addon-round">復路運賃加算</button>
+                    <button type="button" class="fn-btn" data-ofx="kana-open">駅名<small>かな検索を開く</small></button>
+                    <button type="button" class="fn-btn" data-ofx="pay-later" aria-pressed="false">後払</button>
+                    <button type="button" class="fn-btn" data-ofx="pay-set" data-pay="現金">支払方法<small>現金</small></button>
+                    <button type="button" class="fn-btn" data-ofx="pay-set" data-pay="クレジット">支払方法<small>C制</small></button>
+                    <button type="button" class="fn-btn" data-ofx="pay-set" data-pay="ICカード">支払方法<small>IC</small></button>
+
+                    <button type="button" class="fn-btn blue preset-cfg" data-preset-settings="otn">内蔵経路<small>設定</small></button>
                     <div class="fn-empty" aria-hidden="true"></div>
-                    <div class="fn-empty" aria-hidden="true"></div>
-                    <button type="button" class="fn-btn" data-ofx="discount">割引種別<small>入力</small></button>
+                    <button type="button" class="fn-btn" data-ofx="disc-direct" data-disc-key="gaku">学割<small>101</small></button>
+                    <button type="button" class="fn-btn" data-ofx="disc-direct" data-disc-key="jipangu2">ジパング<small>2割</small></button>
+                    <button type="button" class="fn-btn" data-ofx="disc-direct" data-disc-key="share5">株主優待<small>5割</small></button>
+                    <button type="button" class="fn-btn blue" data-ofx="calc">発売</button>
+
+                    <button type="button" class="fn-btn" data-ofx="discount">割引種別入力</button>
                   </div>
                   <div class="fx-status" id="otnStatus" aria-live="polite"></div>
-                  <p class="fn-note">経1〜経9は内蔵経路キーも兼ねます：内蔵経路が登録されている経（青く表示され、下段に区間が出ます）を押すと、その経路がセットされてすぐ運賃を表示します。未登録の経は従来どおり経由路線の欄指定として働きます。内蔵経路の登録・変更・削除は、フルキーの「内蔵経路 設定（経1〜経9）」ボタンから行います（乗車券画面と共通の登録です）。</p>
+                  <p class="fn-note">経1〜経9は内蔵経路キーも兼ねます：内蔵経路が登録されている経（青く表示され、下段に区間が出ます）を押すと、その経路がセットされてすぐ運賃を表示します。未登録の経は従来どおり経由路線の欄指定として働きます。内蔵経路の登録・変更・削除は、フルキーの「内蔵経路 設定」ボタンから行います（乗車券画面と共通の登録です）。「乗車変更」はこの画面の中で完結します：計算済みの券（分割発売の組も含みます）を原券として記録し、区間・経由・乗車日・人数・割引などを変更して「乗変発券」を押すと、差額（追加徴収／払戻し・手数料なし）を表示します。まだ計算していないときは、現在の入力で計算してそのまま原券にします。</p>
                   <div id="otnPanels">
                     <div class="fx-panel" id="otnCalPanel" hidden>
                       <h3>カレンダー日付入力 ― 乗車日を選んでください</h3>
@@ -2983,12 +3138,28 @@
                       <div class="fx-disc-grid" id="otnDiscGrid">
                         <button type="button" class="fn-btn" data-odisc="none">割引なし<small>通常運賃</small></button>
                         <button type="button" class="fn-btn" data-odisc="gaku">学割<small>2割引・101km以上</small></button>
-                        <button type="button" class="fn-btn" data-odisc="jipangu2">ジパング<small>2割引</small></button>
-                        <button type="button" class="fn-btn" data-odisc="jipangu3">ジパング<small>3割引</small></button>
-                        <button type="button" class="fn-btn" data-odisc="wheel">車椅子割引<small>5割引</small></button>
-                        <button type="button" class="fn-btn" data-odisc="share">株主優待<small>1割引</small></button>
+                        <button type="button" class="fn-btn" data-odisc="shinsho">身体障害者<small>単独・5割引・101km以上</small></button>
+                        <button type="button" class="fn-btn" data-odisc="shintaiH">身体障害者<small>介護者付本人・5割引</small></button>
+                        <button type="button" class="fn-btn" data-odisc="shintaiK">身体障害者<small>介護者・5割引</small></button>
+                        <button type="button" class="fn-btn" data-odisc="chitekiT">知的障害者<small>単独・5割引・101km以上</small></button>
+                        <button type="button" class="fn-btn" data-odisc="chitekiH">知的障害者<small>介護者付本人・5割引</small></button>
+                        <button type="button" class="fn-btn" data-odisc="chitekiK">知的障害者<small>介護者・5割引</small></button>
+                        <button type="button" class="fn-btn" data-odisc="seishinT">精神障害者<small>単独（健割）・5割引・101km以上</small></button>
+                        <button type="button" class="fn-btn" data-odisc="seishinH">精神障害者<small>介護者付本人（福割）・5割引</small></button>
+                        <button type="button" class="fn-btn" data-odisc="seishinK">精神障害者<small>介護者（付割）・5割引</small></button>
+                        <button type="button" class="fn-btn" data-odisc="hikyu">被救護者割引<small>5割引</small></button>
+                        <button type="button" class="fn-btn" data-odisc="wheel">車椅子割引<small>5割引・介護者同額</small></button>
+                        <button type="button" class="fn-btn" data-odisc="jipangu2">ジパング<small>2割引・101km以上</small></button>
+                        <button type="button" class="fn-btn" data-odisc="jipangu3">ジパング<small>3割引・101km以上</small></button>
+                        <button type="button" class="fn-btn" data-odisc="kyujitsu05">大人の休日<small>ミドル・0.5割引・101km以上</small></button>
+                        <button type="button" class="fn-btn" data-odisc="kyujitsu30">大人の休日<small>ジパング・3割引・101km以上</small></button>
+                        <button type="button" class="fn-btn" data-odisc="share">株主優待<small>JR東海1枚・1割引</small></button>
+                        <button type="button" class="fn-btn" data-odisc="shareT2">株主優待<small>JR東海2枚・2割引</small></button>
+                        <button type="button" class="fn-btn" data-odisc="shareE4">株主優待<small>JR東日本・4割引</small></button>
+                        <button type="button" class="fn-btn" data-odisc="share5">株主優待<small>JR西日本・5割引</small></button>
+                        <button type="button" class="fn-btn" data-odisc="shain">社員割引<small>購入券・5割引</small></button>
                       </div>
-                      <p class="cnt-note">割引は大人のJR運賃に適用します（通過連絡の社線運賃には適用しません）。学割のみ101km以上の条件付きです。往復割引（片道601km以上・1割引）とは併用せず、割引が適用される場合はそちらが優先されます。こども運賃は大人通常運賃の半額が基準です。</p>
+                      <p class="cnt-note">割引は大人のJR運賃に適用します（通過連絡の社線運賃には適用しません）。学割・障害者単独割引・ジパング倶楽部・大人の休日倶楽部は片道101km以上の区間に適用されます（介護者付本人・介護者は距離制限なし）。往復割引（片道601km以上・1割引）とは併用せず、割引が適用される場合はそちらが優先されます。こども運賃は大人通常運賃の半額が基準です。戦傷病者・自衛隊・在日米軍などの後払扱いは割引ではなく「後払」で扱います。割引種別と割引率は<a href="https://mars.saloon.jp/discount01.shtml" target="_blank" rel="noopener">マルス券の割引印章（mars.saloon.jp）</a>によります。</p>
                       <div class="fx-row" style="margin-top:8px;"><button type="button" class="bevel" id="otnDiscClose" style="min-height:44px;padding:0 16px;font-weight:900;">← 戻る（フルキーへ）</button><span class="cnt-note" style="margin:0;">割引を選ぶと自動でフルキーに戻ります。Escでも戻れます。</span></div>
                     </div>
                     <div class="fx-panel" id="otnAccountPanel" hidden>
@@ -3005,6 +3176,27 @@
                         <button type="button" class="bevel" id="otnMemoClear" style="min-height:44px;padding:0 12px;font-weight:900;">消す</button>
                       </div>
                       <div class="fx-row" style="margin-top:8px;"><button type="button" class="bevel" id="otnExtraClose" style="min-height:44px;padding:0 16px;font-weight:900;">← 戻る（フルキーへ）</button><span class="cnt-note" style="margin:0;">Escでも戻れます。設定した内容は保持されます。</span></div>
+                    </div>
+                    <div class="fx-panel" id="otnOrigPanel" hidden>
+                      <h3>原券発行日指定 ― 乗車変更の原券の発行日</h3>
+                      <div class="fx-row">
+                        <input type="date" id="otnOrigInput" aria-label="原券発行日" />
+                        <button type="button" class="bevel" id="otnOrigSet" style="min-height:44px;padding:0 16px;font-weight:900;">設定する</button>
+                        <button type="button" class="bevel" id="otnOrigClear" style="min-height:44px;padding:0 12px;font-weight:900;">消す</button>
+                        <button type="button" class="bevel" id="otnOrigClose" style="min-height:44px;padding:0 12px;font-weight:900;">閉じる</button>
+                      </div>
+                      <p class="cnt-note">設定すると、計算後の券面イメージに「原券発行日」として表示されます。</p>
+                    </div>
+                    <div class="fx-panel" id="otnAddonPanel" hidden>
+                      <h3>復路運賃加算 ― 復路に加算する金額</h3>
+                      <div class="fx-row">
+                        <input type="number" id="otnAddonInput" min="0" step="10" inputmode="numeric" aria-label="復路運賃加算額（円）" style="flex:1;" />
+                        <span class="fld-unit">円</span>
+                        <button type="button" class="bevel" id="otnAddonSet" style="min-height:44px;padding:0 16px;font-weight:900;">設定する</button>
+                        <button type="button" class="bevel" id="otnAddonClear" style="min-height:44px;padding:0 12px;font-weight:900;">消す（0円）</button>
+                        <button type="button" class="bevel" id="otnAddonClose" style="min-height:44px;padding:0 12px;font-weight:900;">閉じる</button>
+                      </div>
+                      <p class="cnt-note">往復のとき、合計金額に1回だけ加算され、内訳に「復路運賃加算」として表示されます。0円で取消です。</p>
                     </div>
                   </div>
                 </div>
@@ -3109,7 +3301,7 @@
                 <div class="refund-bar" id="cpRefundBar" hidden>払戻モード（普通回数券控除/払戻）：未使用で全枚残っている場合の払戻額 ＝ 発売額 － 手数料220円（1冊につき）を計算結果に表示します。</div>
                 <div class="err-msg" id="cpErr" role="alert" tabindex="-1"></div>
                 <div class="actionbar">
-                  <button type="button" class="btn-reset" id="cpReset">クリア<br />（はじめから）</button>
+                  <button type="button" class="btn-reset" id="cpReset">初めから<br />（入力をクリア）</button>
                   <button type="button" class="btn-calc" id="cpCalc">発売 ― 回数券を計算する<small>片道運賃×10枚分で11枚つづり</small></button>
                   <button type="button" class="btn-send" id="cpSendBtn" disabled>一括発券に追加<small>この計算結果を一括発券キューへ（マルスの「予約 → 発信」と同じ）。計算すると押せます</small></button>
                 </div>
@@ -3216,6 +3408,7 @@
                   <span class="tk-cur" id="chgPayNote"></span>
                 </div>
                 <div class="actionbar">
+                  <button type="button" class="btn-reset" id="chgReset">初めから<br />（原券・入力をクリア）</button>
                   <button type="button" class="btn-calc" id="chgCalcBtn">乗変発券 ― 差額を計算する<small>変更後の運賃と原券との差額を表示</small></button>
                   <button type="button" class="btn-send" id="chgSendBtn" disabled>一括発券に追加<small>乗変後の券（差額つき）を一括発券キューへ。計算すると押せます</small></button>
                 </div>
@@ -3345,16 +3538,13 @@
                 <p class="target-hint" id="ksSTarget">駅を選んでください</p>
                 <div class="ks-row">
                   <span class="ks-chip">駅名</span>
-                  <div class="kana-display" aria-live="polite">
-                    <span class="kd-val empty" id="ksSDisplay">駅名の読みを入力</span>
+                  <div class="merged-reading">
+                    <label for="ksSInput">読み（カナ表・キーボード共通）</label>
+                    <input id="ksSInput" type="text" autocomplete="off" placeholder="駅名の読みを入力（例：とうきょう）" />
                   </div>
                   <button type="button" class="ks-btn" id="ksSBack">1文字訂正</button>
                 </div>
-                <div class="kb-input-row">
-                  <label for="ksSInput">キーボードで読みを入力（かな・カナのみ）</label>
-                  <input id="ksSInput" type="text" autocomplete="off" placeholder="例：とうきょう" />
-                  <p class="cnt-note">読みはカナだけで入力します（ローマ字入力は廃止しました）。入力後に <kbd>Enter</kbd> を押すと候補の先頭へ移動し、矢印キーと <kbd>Enter</kbd> で駅を選べます。右のカナ表でも入力できます。</p>
-                </div>
+                <p class="cnt-note merged-hint">カナ表で選んでも、キーボードで打っても、読みは上の1つの欄に入ります。読みはカナだけで入力します（ローマ字入力は廃止しました）。入力後に <kbd>Enter</kbd> を押すと候補の先頭へ移動し、矢印キーと <kbd>Enter</kbd> で駅を選べます。</p>
                 <div class="ks-row">
                   <span class="ks-chip">ガイド番号</span>
                   <span class="ks-guide-no" id="ksSCount">―</span>
@@ -3489,13 +3679,13 @@
           <span class="sb-field">乗車券 発売</span>
           <span class="sb-field" id="sbDate"></span>
           <span class="sb-field">MARS</span>
-          <span class="sb-field sb-ver app-ver" id="sbVer" title="アプリのバージョン（更新日：2026年11月29日）">Ver. 1.45</span>
+          <span class="sb-field sb-ver app-ver" id="sbVer" title="アプリのバージョン（更新日：2026年11月29日）">Ver. 1.58</span>
           <span class="sb-field sb-clock" id="sbClock" title="現在時刻（日本標準時）">--:--:--</span>
           <span class="sb-clock-note" id="sbClockNote">JST同期中…</span>
         </div>
         <div class="machine-foot">
           <span>きっぷは発行されません（運賃計算シミュレーターです）</span>
-          <span><span class="app-ver">Ver. 1.45</span> ／ 更新日：<span class="app-updated">2026年11月29日</span></span>
+          <span><span class="app-ver">Ver. 1.58</span> ／ 更新日：<span class="app-updated">2026年11月29日</span></span>
           <span>MARS FARE TERMINAL</span>
         </div>
       </div>
@@ -4336,28 +4526,82 @@
         var tk = tokuteiForPath(path, Math.round(jrEigyo * 10) / 10, links.length > 0, jrRuns);
         return { eigyo: Math.round(eigyo * 10) / 10, jrEigyo: Math.round(jrEigyo * 10) / 10, fareKm: Math.round(fareKm * 10) / 10, local: isLocal, tokaido: !isLocal && jrEigyo > 0 && tokaidoKm >= jrEigyo * 0.5, tokaidoKm: Math.round(tokaidoKm * 10) / 10, linkKm: Math.round(linkKm * 10) / 10, links: links, tokutei: tk.tokutei, bf: tk.bf, kasan: kasanTotal, kasanParts: kasanParts, sagaku: sagaku, sagakuKm: sagakuKm };
       }
-      function shortest(from, to){
+      /* ================= 経路探索の高速化（バイナリヒープ版ダイクストラ） =================
+         従来の探索は、未確定駅の中から最小距離の駅を探すのに全4,308駅を
+         線形スキャンしていた（1回の探索で駅数²≒1,900万回の走査）。
+         経路候補の生成では探索を何十回も繰り返すため、経路検索のたびに
+         数秒固まる原因になっていた。ヒープ版は O((駅数＋辺数) log 駅数)
+         で済み、1回の探索が数ミリ秒になる。
+         結果が従来と変わらないよう、同距離の駅は STATION_IDS の並び順で
+         取り出す（ヒープの比較に駅インデックスを含める）ことで、従来の
+         線形スキャンと取り出し順序・経路の決まり方を一致させている。 */
+      var STATION_INDEX_MAP = null;
+      function stationIndexMap(){
+        if (STATION_INDEX_MAP) return STATION_INDEX_MAP;
+        STATION_INDEX_MAP = {};
+        for (var i = 0; i < STATION_IDS.length; i++) STATION_INDEX_MAP[STATION_IDS[i]] = i;
+        return STATION_INDEX_MAP;
+      }
+      /* adjOf(u) → 辺配列 [{to, km}...]、wOf(u, e) → その辺のコスト。
+         banned（駅IDの集合）を渡すとその駅には入らない（始点・終点が
+         含まれていれば null）。戻り値は {dist: 始点からのコスト, path} */
+      function dijkstraHeap(from, to, adjOf, wOf, banned){
+        if (banned && (banned[from] || banned[to])) return null;
+        var IDX = stationIndexMap();
         var dist = {}, prev = {}, seen = {};
-        STATION_IDS.forEach(function(id){ dist[id] = Infinity; });
-        dist[from] = 0;
-        while (true){
-          var u = null, best = Infinity;
-          for (var si = 0; si < STATION_IDS.length; si++){
-            var sid2 = STATION_IDS[si];
-            if (!seen[sid2] && dist[sid2] < best){ best = dist[sid2]; u = sid2; }
+        var heap = [];
+        function less(x, y){ return x[0] < y[0] || (x[0] === y[0] && x[1] < y[1]); }
+        function hpush(d, id){
+          heap.push([d, IDX[id], id]);
+          var i = heap.length - 1;
+          while (i > 0){
+            var p = (i - 1) >> 1;
+            if (!less(heap[i], heap[p])) break;
+            var t = heap[i]; heap[i] = heap[p]; heap[p] = t; i = p;
           }
-          if (u === null) break;
+        }
+        function hpop(){
+          var top = heap[0], last = heap.pop();
+          if (heap.length){
+            heap[0] = last;
+            var i = 0;
+            for (;;){
+              var l = i * 2 + 1, r = l + 1, m = i;
+              if (l < heap.length && less(heap[l], heap[m])) m = l;
+              if (r < heap.length && less(heap[r], heap[m])) m = r;
+              if (m === i) break;
+              var t = heap[i]; heap[i] = heap[m]; heap[m] = t; i = m;
+            }
+          }
+          return top;
+        }
+        dist[from] = 0;
+        hpush(0, from);
+        while (heap.length){
+          var cur = hpop(), d = cur[0], u = cur[2];
+          if (seen[u] || d > dist[u]) continue;
           seen[u] = true;
           if (u === to) break;
-          ADJ[u].forEach(function(e){
-            var nd = dist[u] + e.km;
-            if (nd < dist[e.to] - 1e-9){ dist[e.to] = nd; prev[e.to] = u; }
-          });
+          var edges = adjOf(u) || [];
+          for (var ei = 0; ei < edges.length; ei++){
+            var e = edges[ei];
+            if (seen[e.to]) continue;
+            if (banned && banned[e.to]) continue;
+            var w = wOf(u, e);
+            if (w === null || w === undefined) continue;
+            var nd = d + w;
+            var cd = dist[e.to];
+            if (cd === undefined || nd < cd - 1e-9){ dist[e.to] = nd; prev[e.to] = u; hpush(nd, e.to); }
+          }
         }
-        if (dist[to] === Infinity) return null;
-        var path = [to], cur = to;
-        while (cur !== from){ cur = prev[cur]; path.unshift(cur); }
-        return { km: Math.round(dist[to] * 10) / 10, path: path };
+        if (dist[to] === undefined) return null;
+        var path = [to], c = to;
+        while (c !== from){ c = prev[c]; if (c === undefined) return null; path.unshift(c); }
+        return { dist: dist[to], path: path };
+      }
+      function shortest(from, to){
+        var r = dijkstraHeap(from, to, function(u){ return ADJ[u]; }, function(u, e){ return e.km; }, null);
+        return r ? { km: Math.round(r.dist * 10) / 10, path: r.path } : null;
       }
       /* 在来線経由専用の最短経路：新幹線線区にしか属さない駅（新幹線単独駅）を
          通らない経路を求める。新幹線と在来線の併設駅はそのまま通れる。 */
@@ -4374,30 +4618,8 @@
         return SHIN_ONLY;
       }
       function shortestNoShin(from, to){
-        var ban = shinOnlySet();
-        if (ban[from] || ban[to]) return null;
-        var dist = {}, prev = {}, seen = {};
-        STATION_IDS.forEach(function(id){ dist[id] = Infinity; });
-        dist[from] = 0;
-        while (true){
-          var u = null, best = Infinity;
-          for (var si = 0; si < STATION_IDS.length; si++){
-            var sid2 = STATION_IDS[si];
-            if (!seen[sid2] && !ban[sid2] && dist[sid2] < best){ best = dist[sid2]; u = sid2; }
-          }
-          if (u === null) break;
-          seen[u] = true;
-          if (u === to) break;
-          ADJ[u].forEach(function(e){
-            if (ban[e.to]) return;
-            var nd = dist[u] + e.km;
-            if (nd < dist[e.to] - 1e-9){ dist[e.to] = nd; prev[e.to] = u; }
-          });
-        }
-        if (dist[to] === Infinity) return null;
-        var path = [to], cur = to;
-        while (cur !== from){ cur = prev[cur]; if (cur === undefined) return null; path.unshift(cur); }
-        return { km: Math.round(dist[to] * 10) / 10, path: path };
+        var r = dijkstraHeap(from, to, function(u){ return ADJ[u]; }, function(u, e){ return e.km; }, shinOnlySet());
+        return r ? { km: Math.round(r.dist * 10) / 10, path: r.path } : null;
       }
 
       /* ================= 新幹線の最大利用と「18切符」条件 =================
@@ -4428,27 +4650,13 @@
       }
       /* 重み付きダイクストラ（wfn(a,b,km) が辺のコスト）。戻り値の km は実キロ */
       function dijkstraW(from, to, wfn, adjSrc){
-        var dist = {}, prev = {}, seen = {};
-        STATION_IDS.forEach(function(id){ dist[id] = Infinity; });
-        dist[from] = 0;
-        while (true){
-          var u = null, best = Infinity;
-          for (var si = 0; si < STATION_IDS.length; si++){
-            var sid2 = STATION_IDS[si];
-            if (!seen[sid2] && dist[sid2] < best){ best = dist[sid2]; u = sid2; }
-          }
-          if (u === null) break;
-          seen[u] = true;
-          if (u === to) break;
-          (adjSrc ? adjSrc[u] : ADJ[u]).forEach(function(e){
-            var nd = dist[u] + wfn(u, e.to, e.km);
-            if (nd < dist[e.to] - 1e-9){ dist[e.to] = nd; prev[e.to] = u; }
-          });
-        }
-        if (dist[to] === Infinity) return null;
-        var path = [to], cur = to, km = 0;
-        while (cur !== from){ var p = prev[cur]; if (p === undefined) return null; km += EDGE_KM[linkKey(p, cur)] || 0; cur = p; path.unshift(cur); }
-        return { km: Math.round(km * 10) / 10, path: path };
+        var r = dijkstraHeap(from, to,
+          function(u){ return adjSrc ? adjSrc[u] : ADJ[u]; },
+          function(u, e){ return wfn(u, e.to, e.km); }, null);
+        if (!r) return null;
+        var km = 0;
+        for (var i = 0; i + 1 < r.path.length; i++) km += EDGE_KM[linkKey(r.path[i], r.path[i + 1])] || 0;
+        return { km: Math.round(km * 10) / 10, path: r.path };
       }
       /* 「新幹線経由」：新幹線を少しだけ含む経路ではなく、新幹線で移動できる
          区間はなるべく新幹線に乗る経路。新幹線辺のコストを割り引いて探索し、
@@ -4526,15 +4734,13 @@
          banned（駅IDの集合オブジェクト）を渡すと、その駅を通らない経路を探す */
       function route18(from, to, banned){
         var adj = kippu18Adj();
-        if (banned && (banned[from] || banned[to])) return null;
-        var sub = adj;
-        if (banned){
-          sub = {};
-          STATION_IDS.forEach(function(id){
-            sub[id] = banned[id] ? [] : adj[id].filter(function(e){ return !banned[e.to]; });
-          });
-        }
-        return dijkstraW(from, to, function(a, b, km){ return km; }, sub);
+        /* 禁止駅は探索時に読み飛ばす（従来は全駅分の隣接表を複製して
+           絞り込んでいたため、呼び出しのたびに全駅走査が発生していた） */
+        var r = dijkstraHeap(from, to, function(u){ return adj[u]; }, function(u, e){ return e.km; }, banned || null);
+        if (!r) return null;
+        var km = 0;
+        for (var i = 0; i + 1 < r.path.length; i++) km += EDGE_KM[linkKey(r.path[i], r.path[i + 1])] || 0;
+        return { km: Math.round(km * 10) / 10, path: r.path };
       }
       window.__shortestMaxShin = shortestMaxShin;
       window.__shinKmOf = shinKmOf;
@@ -4794,36 +5000,70 @@
         /* 二層のダイクストラ：第0層＝まだ当該路線の駅間を通っていない経路、
            第1層＝当該路線の駅間を少なくとも1区間含む経路。
            到達駅では第1層（路線経由）での到達だけを採用することで、
-           新幹線の短絡辺などに先に到達されても「その路線に乗る経路」を正しく返す。 */
+           新幹線の短絡辺などに先に到達されても「その路線に乗る経路」を正しく返す。
+           最小コストの状態の取り出しはバイナリヒープで行う。同コスト時は
+           （駅の並び順→第0層→第1層）の順に取り出し、従来の全駅線形
+           スキャンと取り出し順序・結果が一致するようにしている。 */
+        var IDX = stationIndexMap();
         var cost = [{}, {}], prevN = [{}, {}], prevF = [{}, {}], prevKm = [{}, {}], seen = [{}, {}];
-        STATION_IDS.forEach(function(id){ cost[0][id] = Infinity; cost[1][id] = Infinity; });
-        cost[0][startNode] = 0;
-        while (true){
-          var u = null, uf = 0, best = Infinity;
-          for (var i = 0; i < STATION_IDS.length; i++){
-            var id = STATION_IDS[i];
-            if (!seen[0][id] && cost[0][id] < best){ best = cost[0][id]; u = id; uf = 0; }
-            if (!seen[1][id] && cost[1][id] < best){ best = cost[1][id]; u = id; uf = 1; }
+        var heap = [];
+        function less(x, y){
+          if (x[0] !== y[0]) return x[0] < y[0];
+          if (x[1] !== y[1]) return x[1] < y[1];
+          return x[2] < y[2];
+        }
+        function hpush(c, id, f){
+          heap.push([c, IDX[id], f, id]);
+          var i = heap.length - 1;
+          while (i > 0){
+            var p = (i - 1) >> 1;
+            if (!less(heap[i], heap[p])) break;
+            var t = heap[i]; heap[i] = heap[p]; heap[p] = t; i = p;
           }
-          if (u === null) return null;
+        }
+        function hpop(){
+          var top = heap[0], last = heap.pop();
+          if (heap.length){
+            heap[0] = last;
+            var i = 0;
+            for (;;){
+              var l = i * 2 + 1, r = l + 1, m = i;
+              if (l < heap.length && less(heap[l], heap[m])) m = l;
+              if (r < heap.length && less(heap[r], heap[m])) m = r;
+              if (m === i) break;
+              var t = heap[i]; heap[i] = heap[m]; heap[m] = t; i = m;
+            }
+          }
+          return top;
+        }
+        cost[0][startNode] = 0;
+        hpush(0, startNode, 0);
+        while (heap.length){
+          var cur = hpop(), cc = cur[0], uf = cur[2], u = cur[3];
+          if (seen[uf][u] || cc > cost[uf][u]) continue;
           seen[uf][u] = true;
           if (targets[u] && prevN[uf][u] && (!lineSet || uf === 1)){
-            var path = [u], cur = u, cf = uf, realKm = 0;
-            while (prevN[cf][cur]){ realKm += prevKm[cf][cur]; var pn = prevN[cf][cur]; cf = prevF[cf][cur]; cur = pn; path.unshift(cur); }
+            var path = [u], node = u, cf = uf, realKm = 0;
+            while (prevN[cf][node]){ realKm += prevKm[cf][node]; var pn = prevN[cf][node]; cf = prevF[cf][node]; node = pn; path.unshift(node); }
             return { node: u, realKm: realKm, path: path, hasIntra: lineSet ? (uf === 1) : true };
           }
-          ADJ[u].forEach(function(e){
+          var edges = ADJ[u] || [];
+          for (var ei = 0; ei < edges.length; ei++){
+            var e = edges[ei];
             var intra = !!(lineSet && lineSet[u] && lineSet[e.to]);
             var nf = (uf === 1 || intra || !lineSet) ? 1 : 0;
             /* 到達対象の駅へは「路線に乗った」第1層でのみ到達できることにする。
                これにより、対象駅まで別経路で先に着いてから路線を少しだけ往復する
                ような不自然な経路（対象駅の二度通し）を防ぐ。 */
-            if (lineSet && nf === 0 && targets[e.to]) return;
+            if (lineSet && nf === 0 && targets[e.to]) continue;
+            if (seen[nf][e.to]) continue;
             var w = intra ? e.km : (lineSet ? e.km * 6 + 25 : e.km);
-            var nd = cost[uf][u] + w;
-            if (nd < cost[nf][e.to] - 1e-9){ cost[nf][e.to] = nd; prevN[nf][e.to] = u; prevF[nf][e.to] = uf; prevKm[nf][e.to] = e.km; }
-          });
+            var nd = cc + w;
+            var cd = cost[nf][e.to];
+            if (cd === undefined || nd < cd - 1e-9){ cost[nf][e.to] = nd; prevN[nf][e.to] = u; prevF[nf][e.to] = uf; prevKm[nf][e.to] = e.km; hpush(nd, e.to, nf); }
+          }
         }
+        return null;
       }
       /* 出発駅 → 経由路線（選んだ順に各路線へ乗り、次の路線または到着駅へ進む）→ 到着駅 */
       function shortestViaLines(from, to, lineIds){
@@ -5627,7 +5867,7 @@
         tkAdult: $("tkAdult"), tkChild: $("tkChild"), tkChildCell: $("tkChildCell"), tkDays: $("tkDays"), tkStop: $("tkStop"),
         tkPax: $("tkPax"), tkKind: $("tkKind"), tkTotal: $("tkTotal"), tkNote: $("tkNote"),
         bdTable: $("bdTable"), routePath: $("routePath"), finePrint: $("finePrint"),
-        optNo: $("optNo"), kanaDisplay: $("kanaDisplay"), candInfo: $("candInfo"), kanaGrid: $("kanaGrid"),
+        optNo: $("optNo"), kanaInput: $("kanaInput"), candInfo: $("candInfo"), kanaGrid: $("kanaGrid"),
         moreWrap: $("moreWrap"), stationNote: $("stationNote"),
         inputMr: $("inputMr"), inputNormal: $("inputNormal"),
         normalRouteUI: $("normalRouteUI"), mrRouteUI: $("mrRouteUI"),
@@ -5967,20 +6207,26 @@
       var CAND_SHOW_MAX = 40;
       function renderStations(){
         var kana = state.kana;
-        var display = els.kanaDisplay;
-        if (kana){
-          display.textContent = kana;
-          display.classList.remove("empty");
-        } else {
-          display.textContent = "駅名の読みを入力";
-          display.classList.add("empty");
+        /* 統合した読み欄：カナ表・キーボード共通の入力欄そのものに読みを表示する
+           （フォーカス中は編集中の値を上書きしない） */
+        var mergedInput = els.kanaInput;
+        if (mergedInput && document.activeElement !== mergedInput && mergedInput.value !== kana){
+          mergedInput.value = kana;
         }
         var q = normKana(kana);
         var list = [];
-        Object.keys(STATIONS).forEach(function(id){
+        /* 高速化：正規化済みの読みは初回だけ全駅分を作ってキャッシュする
+           （従来はキー入力のたびに全駅へ正規表現の正規化をかけていた） */
+        if (!renderStations._nk){
+          var nkMap = {};
+          STATION_IDS.forEach(function(id){ nkMap[id] = normKana(STATIONS[id].k); });
+          renderStations._nk = nkMap;
+        }
+        var NK = renderStations._nk;
+        STATION_IDS.forEach(function(id){
           var st = STATIONS[id];
           if (state.region >= 0 && st.r !== state.region) return;
-          if (kana && normKana(st.k).indexOf(q) !== 0) return;
+          if (kana && NK[id].indexOf(q) !== 0) return;
           list.push(id);
         });
         list.sort(function(a,b){ return STATIONS[a].k < STATIONS[b].k ? -1 : 1; });
@@ -6307,6 +6553,10 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
         if (state.mode === "km"){ focusSoon(els.kmInput); } else if (state.mrActive){ focusMrCurrent(); } else { focusSoon(kanaInputEl); }
       });
+
+      /* 「初めから」ボタン（表示用）：入力を最初からやり直す。
+         処理は非表示のクリア（はじめから）ボタンと同じ。 */
+      $("startOverBtn").addEventListener("click", function(){ $("resetBtn").click(); });
 
       /* ================= 計算 ================= */
       /* ================= 分割発売（連絡運輸区間外） =================
@@ -6839,10 +7089,12 @@
         var hint = $("targetHint"); if (hint) slot.appendChild(hint);
         var rows = left.querySelectorAll(".ks-row");
         if (rows[0]) slot.appendChild(rows[0]);
-        var kb = left.querySelector(".kb-input-row"); if (kb) slot.appendChild(kb);
+        /* 読みの説明文（.merged-hint）はカナ入力の一番下へ移動する */
+        var kb = left.querySelector(".kb-input-row, .merged-hint");
         if (rows[1]) slot.appendChild(rows[1]);
         slot.appendChild(right);
         var note = $("stationNote"); if (note) slot.appendChild(note);
+        if (kb) slot.appendChild(kb);
         var bar = document.querySelector("#viewStation .subscreen-bar");
         if (bar){ var bs = bar.querySelector("span"); if (bs) bs.textContent = "経由・MR式の選択パネル（駅名のカナ入力は「カナ入力」タブで行います）"; }
         /* 初期表示はカナ入力タブにする（setView定義より前に動くためDOMで直接そろえる。
@@ -6946,15 +7198,8 @@
           }
         });
       }
-      /* カナ表示と入力欄の同期（入力欄にフォーカスがある間は上書きしない） */
-      if (kanaInputEl && window.MutationObserver){
-        var syncObs = new MutationObserver(function(){
-          if (document.activeElement !== kanaInputEl && kanaInputEl.value !== state.kana){
-            kanaInputEl.value = state.kana;
-          }
-        });
-        syncObs.observe(els.kanaDisplay, { childList: true, characterData: true, subtree: true });
-      }
+      /* 読み欄は1つに統合済み：カナ表で入れた読みは renderStations() が
+         そのまま入力欄へ反映するので、表示欄との同期処理は不要。 */
       /* ロービングタブインデックス：一覧は Tab では先頭の1つだけに止まり、中は矢印キーで移動する */
       function applyRoving(container){
         if (!container) return;
@@ -7436,7 +7681,7 @@
             var viaN = document.querySelectorAll("#viaChips .via-chip:not(.via-chip-st)").length;
             $("cancelSummary").innerHTML = "";
             var p1 = document.createElement("div"); p1.textContent = routeTxt + (viaN ? "／経由 " + viaN + "路線" : "");
-            var p2 = document.createElement("div"); p2.textContent = "一括発券キュー（未発券）：" + queue.length + "件／合計 " + yen3(queueTotal());
+            var p2 = document.createElement("div"); p2.textContent = "一括発券キュー（未発券）：" + queue.length + "件／合計 " + yenAmt(queueTotal());
             $("cancelSummary").appendChild(p1); $("cancelSummary").appendChild(p2);
             $("cancelPanel").hidden = false;
             $("cancelPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -7542,7 +7787,7 @@
         $("connClose").addEventListener("click", function(){ $("connPanel").hidden = true; say("接続コード照会を閉じました。"); });
         $("cancelExec").addEventListener("click", function(){
           var rb = $("resetBtn"); if (rb) rb.click();
-          queue.length = 0; lastAdmItem = null; window.__expressItem = null; window.__couponItem = null; window.__changeItem = null;
+          queue.length = 0; lastAdmItem = null; window.__expressItem = null; window.__couponItem = null; window.__changeItem = null; window.__otnItem = null;
           syncQueueUI();
           $("cancelPanel").hidden = true;
           say("行程取消：入力中の区間・経由と、一括発券キューの未発券分を取り消しました。");
@@ -7652,6 +7897,9 @@
         var lastIssued = null;   /* 発券履歴（直近の一括発券） */
         var lastAdmItem = null;  /* 入場券の直近計算結果（admCalcで設定） */
         function yen3(n){ return "¥" + Number(n || 0).toLocaleString("ja-JP"); }
+        /* 金額表示：マイナスの金額（乗変の差額払戻し等）は「¥-○○」とせず
+           「返金 ¥○○」と表示して返金であることが分かるようにする */
+        function yenAmt(n){ n = Number(n || 0); return n < 0 ? "返金 ¥" + Math.abs(n).toLocaleString("ja-JP") : yen3(n); }
         function parseYenText(s){ var m = String(s || "").replace(/,/g, "").match(/[0-9]+/); return m ? parseInt(m[0], 10) : 0; }
         function captureTicket(){
           var rz = $("resultZone");
@@ -7674,6 +7922,11 @@
           if (current === "express") return window.__expressItem || null;
           if (current === "coupon") return window.__couponItem || null;
           if (current === "change") return window.__changeItem || null;
+          if (current === "onetnormal"){
+            var oi = window.__otnItem || null;
+            if (Array.isArray(oi)) return oi.map(function(p){ var c = {}; for (var k in p) c[k] = p[k]; return c; });
+            return oi;
+          }
           return captureTicket();
         }
         function queueTotal(){ return queue.reduce(function(s, q){ return s + (q.total || 0); }, 0); }
@@ -7685,7 +7938,7 @@
             ql.innerHTML = "";
             queue.forEach(function(q, i){
               var li = document.createElement("li");
-              li.textContent = (i + 1) + ". [" + q.kind + "] " + q.from + " → " + q.to + (q.pax ? "（" + q.pax + "）" : "") + (q.groupId ? "［分割 " + q.groupIdx + "/" + q.groupCount + "・組" + q.groupId + "］" : "") + "　" + yen3(q.total);
+              li.textContent = (i + 1) + ". [" + q.kind + "] " + q.from + " → " + q.to + (q.pax ? "（" + q.pax + "）" : "") + (q.groupId ? "［分割 " + q.groupIdx + "/" + q.groupCount + "・組" + q.groupId + "］" : "") + "　" + yenAmt(q.total);
               ql.appendChild(li);
             });
             if (!queue.length && lastIssued){
@@ -7704,7 +7957,7 @@
             item.forEach(function(p){ queue.push(p); gTotal += p.total; });
             bulkSel = queue.length - 1;
             syncQueueUI();
-            var gmsg = "発信：分割発売の組" + (item[0].groupId || "") + "（全" + item.length + "枚・合計 " + yen3(gTotal) + "）を一括発券キューに追加しました（キュー全" + queue.length + "件／合計 " + yen3(queueTotal()) + "）。";
+            var gmsg = "発信：分割発売の組" + (item[0].groupId || "") + "（全" + item.length + "枚・合計 " + yen3(gTotal) + "）を一括発券キューに追加しました（キュー全" + queue.length + "件／合計 " + yenAmt(queueTotal()) + "）。";
             if (!caseActive) gmsg += " ※一件操作中ではありませんが、予約追加はできています（「開始」→「終了」の手順は任意です）。";
             say(gmsg);
             showBulkAddedNote(item);
@@ -7714,7 +7967,7 @@
           queue.push(item);
           bulkSel = queue.length - 1;
           syncQueueUI();
-          var msg = "発信：[" + item.kind + "] " + item.from + " → " + item.to + " " + yen3(item.total) + " を一括発券キューに追加しました（全" + queue.length + "件／合計 " + yen3(queueTotal()) + "）。Fキー「一括発券」でまとめて発券できます。";
+          var msg = "発信：[" + item.kind + "] " + item.from + " → " + item.to + " " + yenAmt(item.total) + " を一括発券キューに追加しました（全" + queue.length + "件／合計 " + yenAmt(queueTotal()) + "）。Fキー「一括発券」でまとめて発券できます。";
           if (!caseActive) msg += " ※一件操作中ではありませんが、予約追加はできています（「開始」→「終了」の手順は任意です）。";
           say(msg);
           showBulkAddedNote(item);
@@ -7744,7 +7997,7 @@
           var sc = $("stCase"); if (sc) sc.textContent = (current === "main") ? "待機中" : "入力中";
           var sw = $("stWarn"); if (sw) sw.textContent = "なし";
           if (!wasActive){ say("終了：一件操作は開始されていません。Fキー「開始」で一件操作を開始できます。"); return; }
-          if (queue.length) say("終了：一件操作を締めました。一括発券キューに " + queue.length + "件（合計 " + yen3(queueTotal()) + "）あります。Fキー「一括発券」からまとめて発券できます。");
+          if (queue.length) say("終了：一件操作を締めました。一括発券キューに " + queue.length + "件（合計 " + yenAmt(queueTotal()) + "）あります。Fキー「一括発券」からまとめて発券できます。");
           else say("終了：一件操作を締めました。");
         }
         /* Fキー（開始／終了／一括開始／一括発券／発信）：data-nameで拾う（表示再現用の案内より後に実行され、こちらが優先される） */
@@ -7779,6 +8032,11 @@
           if (!window.__changeItem){ say("発信：先に「乗変発券」で差額を計算してください。"); return; }
           doSend();
         });
+        var otnSend = $("otnSendBtn"); if (otnSend) otnSend.addEventListener("click", function(){
+          if (opMode !== "reserve") setOp("reserve");
+          if (!window.__otnItem){ say("発信：先にワンタッチ通常の「発売 ― 運賃を計算する」で計算してください。"); return; }
+          doSend();
+        });
 
         /* --- 「一括発券に追加」ボタンの有効／無効の切替と、追加完了の確認表示 ---
            追加ボタンは計算結果がある画面でのみ押せる（無効時は見た目でも分かる）。
@@ -7791,7 +8049,8 @@
             admSendBtn: !!lastAdmItem,
             exSendBtn: !!window.__expressItem,
             cpSendBtn: !!window.__couponItem,
-            chgSendBtn: !!window.__changeItem
+            chgSendBtn: !!window.__changeItem,
+            otnSendBtn: !!window.__otnItem
           };
           Object.keys(st).forEach(function(id){
             var b = $(id); if (!b) return;
@@ -7800,12 +8059,12 @@
           });
         }
         function showBulkAddedNote(item){
-          var map = { ticket:"baNoteTicket", admission:"baNoteAdm", express:"baNoteEx", coupon:"baNoteCp", change:"baNoteChg" };
+          var map = { ticket:"baNoteTicket", admission:"baNoteAdm", express:"baNoteEx", coupon:"baNoteCp", change:"baNoteChg", onetnormal:"baNoteOtn" };
           var el = map[current] ? $(map[current]) : null;
           if (!el) return;
           var cnt = Array.isArray(item) ? item.length : 1;
           var firstNo = queue.length - cnt + 1;
-          el.querySelector(".ba-msg").textContent = "一括発券に " + firstNo + " 件目として追加しました" + (cnt > 1 ? "（分割発売の組・全" + cnt + "枚）" : "") + "（現在 " + queue.length + " 件・合計 " + yen3(queueTotal()) + "）";
+          el.querySelector(".ba-msg").textContent = "一括発券に " + firstNo + " 件目として追加しました" + (cnt > 1 ? "（分割発売の組・全" + cnt + "枚）" : "") + "（現在 " + queue.length + " 件・合計 " + yenAmt(queueTotal()) + "）";
           el.hidden = false;
         }
         var bulkAddBtnEl = $("bulkAddBtn");
@@ -7835,7 +8094,7 @@
             row.className = "bulk-row" + (i === bulkSel ? " sel" : "");
             row.setAttribute("role", "option");
             row.setAttribute("aria-selected", i === bulkSel ? "true" : "false");
-            row.setAttribute("aria-label", (i + 1) + "件目 " + q.kind + " " + q.from + "から" + q.to + " " + yen3(q.total));
+            row.setAttribute("aria-label", (i + 1) + "件目 " + q.kind + " " + q.from + "から" + q.to + " " + yenAmt(q.total));
             row.innerHTML = '<span class="b-no"></span><span class="b-main"><span class="b-kind"></span><span class="b-route"></span><span class="b-sub"></span></span><span class="b-amt"></span>';
             row.querySelector(".b-no").textContent = i + 1;
             row.querySelector(".b-kind").textContent = q.kind + (q.groupId ? " ［分割 " + q.groupIdx + "/" + q.groupCount + "・組" + q.groupId + "］" : "");
@@ -7847,7 +8106,7 @@
             if (q.kindLabel) sub.push(q.kindLabel);
             if (q.splitReason && q.groupIdx === 1) sub.push("分割理由：" + q.splitReason);
             row.querySelector(".b-sub").textContent = sub.join(" ／ ");
-            row.querySelector(".b-amt").textContent = yen3(q.total);
+            row.querySelector(".b-amt").textContent = yenAmt(q.total);
             row.addEventListener("click", function(){
               bulkSel = i; renderBulk();
               var rows = document.querySelectorAll("#bulkList .bulk-row");
@@ -7857,14 +8116,17 @@
             list.appendChild(row);
           });
           var en = $("bulkEmptyNote"); if (en) en.hidden = queue.length > 0;
-          var tv = $("bulkTotalVal"); if (tv) tv.textContent = queueTotal().toLocaleString("ja-JP");
-          var ts = $("bulkTotalSub"); if (ts) ts.textContent = "全" + queue.length + "件 ／ 支払方法：" + payMethod + (caseActive ? " ／ 一件操作中" : "");
+          var tot0 = queueTotal();
+          var tv = $("bulkTotalVal"); if (tv) tv.textContent = Math.abs(tot0).toLocaleString("ja-JP");
+          var tcur = $("bulkTotalCur"); if (tcur) tcur.textContent = tot0 < 0 ? "返金 ¥" : "¥";
+          var tcap = $("bulkTotalCap"); if (tcap) tcap.textContent = tot0 < 0 ? "返金金額（合計がマイナス）" : "合計金額（1回の支払い）";
+          var ts = $("bulkTotalSub"); if (ts) ts.textContent = "全" + queue.length + "件 ／ 支払方法：" + payMethod + (caseActive ? " ／ 一件操作中" : "") + (tot0 < 0 ? " ／ 差額払戻し分を含むため合計がマイナス＝返金になります" : "");
           var selNote = $("bulkSelNote");
           if (selNote){
             if (queue.length){
               var sq = queue[bulkSel] || queue[0];
               selNote.hidden = false;
-              selNote.textContent = "選択中：" + (bulkSel + 1) + "件目 [" + sq.kind + "] " + sq.from + " → " + sq.to + " " + yen3(sq.total) + (sq.groupId ? "（分割 " + sq.groupIdx + "/" + sq.groupCount + "・組" + sq.groupId + "）" : "") + " ― 「1件削除」「取消（1件）」はこの件が対象です。";
+              selNote.textContent = "選択中：" + (bulkSel + 1) + "件目 [" + sq.kind + "] " + sq.from + " → " + sq.to + " " + yenAmt(sq.total) + (sq.groupId ? "（分割 " + sq.groupIdx + "/" + sq.groupCount + "・組" + sq.groupId + "）" : "") + " ― 「1件削除」「取消（1件）」はこの件が対象です。";
             } else selNote.hidden = true;
           }
           var iss = $("bulkIssue"); if (iss){ iss.disabled = queue.length === 0; iss.classList.toggle("next-step", queue.length > 0); }
@@ -7887,7 +8149,9 @@
           var wrap = $("bulkHistory"), emp = $("bulkHistoryEmpty"); if (!wrap || !emp) return;
           if (!lastIssued){ wrap.hidden = true; emp.hidden = false; return; }
           emp.hidden = true; wrap.hidden = false;
-          $("bulkHistTotal").textContent = lastIssued.total.toLocaleString("ja-JP");
+          $("bulkHistTotal").textContent = Math.abs(lastIssued.total).toLocaleString("ja-JP");
+          var hcur = $("bulkHistCur"); if (hcur) hcur.textContent = lastIssued.total < 0 ? "返金 ¥" : "¥";
+          var hcap = $("bulkHistCap"); if (hcap) hcap.textContent = lastIssued.total < 0 ? "発券合計（返金）" : "発券合計（支払い済み）";
           $("bulkHistSub").textContent = lastIssued.items.length + "件 ／ 支払方法：" + lastIssued.pay + " ／ " + lastIssued.time + " 発券済み";
           var hl = $("bulkHistoryList"); hl.innerHTML = "";
           lastIssued.items.forEach(function(q, i){
@@ -7902,7 +8166,7 @@
             if (q.pax) sub.push(q.pax);
             if (q.kindLabel) sub.push(q.kindLabel);
             card.querySelector(".via-line").textContent = sub.join(" ／ ");
-            card.querySelector(".fare-big").textContent = yen3(q.total);
+            card.querySelector(".fare-big").textContent = yenAmt(q.total);
             card.querySelector(".note2").textContent = "No." + (i + 1) + " ／ 一括発券（" + lastIssued.pay + "払い）" + (q.groupId ? " ／ 分割 " + q.groupIdx + "/" + q.groupCount + "・組" + q.groupId : "");
             hl.appendChild(card);
           });
@@ -7922,7 +8186,9 @@
           var sc = $("stCase"); if (sc) sc.textContent = "入力中";
           var sw = $("stWarn"); if (sw) sw.textContent = "なし";
           renderBulk();
-          say("発券：一括発券が完了しました。" + cnt + "件・合計 " + yen3(tot) + " を" + payMethod + "で1回の支払いとして発券済みにしました。発券した全券の一覧（発券履歴）はこの画面に残っています。キューは空になり、一件中状態もクリアされました。");
+          say("発券：一括発券が完了しました。" + cnt + "件・" + (tot < 0
+            ? "合計 " + yenAmt(tot) + " を返金として発券済みにしました（乗変の差額払戻し分を含むため合計がマイナスです）。"
+            : "合計 " + yen3(tot) + " を" + payMethod + "で1回の支払いとして発券済みにしました。") + "発券した全券の一覧（発券履歴）はこの画面に残っています。キューは空になり、一件中状態もクリアされました。");
           var h = $("bulkHistory"); if (h) h.scrollIntoView({ behavior: "smooth", block: "start" });
           if (window.__endInquiry) window.__endInquiry();
         }
@@ -8638,14 +8904,32 @@
           "zai-res":  { label:"在来線指定席特急券", base:"zai", reserved:true }
         };
         var KIND_ORDER = ["kan-free","zai-free","kan-res","zai-res"];
+        /* 割引種別：マルス券の割引印章（mars.saloon.jp）による */
         var DISCS = {
           none:{ label:"割引なし", rate:0 },
           gaku:{ label:"学割 2割引", rate:0.2 },
+          shinsho:{ label:"身体障害者単独 5割引", rate:0.5 },
+          shintaiH:{ label:"身体障害者（介護者付本人） 5割引", rate:0.5 },
+          shintaiK:{ label:"身体障害者介護者 5割引", rate:0.5 },
+          chitekiT:{ label:"知的障害者単独 5割引", rate:0.5 },
+          chitekiH:{ label:"知的障害者（介護者付本人） 5割引", rate:0.5 },
+          chitekiK:{ label:"知的障害者介護者 5割引", rate:0.5 },
+          seishinT:{ label:"精神障害者単独（健割） 5割引", rate:0.5 },
+          seishinH:{ label:"精神障害者（介護者付本人・福割） 5割引", rate:0.5 },
+          seishinK:{ label:"精神障害者介護者（付割） 5割引", rate:0.5 },
+          hikyu:{ label:"被救護者割引 5割引", rate:0.5 },
+          wheel:{ label:"車椅子割引 5割引", rate:0.5 },
           jipangu2:{ label:"ジパング 2割引", rate:0.2 },
           jipangu3:{ label:"ジパング 3割引", rate:0.3 },
-          wheel:{ label:"車椅子割引 5割引", rate:0.5 }
+          kyujitsu05:{ label:"大人の休日05（ミドル） 0.5割引", rate:0.05 },
+          kyujitsu30:{ label:"大人の休日30（ジパング） 3割引", rate:0.3 },
+          share:{ label:"株主優待1割（JR東海1枚）", rate:0.1 },
+          shareT2:{ label:"株主優待2割（JR東海2枚）", rate:0.2 },
+          shareE4:{ label:"株主優待4割（JR東日本）", rate:0.4 },
+          share5:{ label:"株主優待5割（JR西日本）", rate:0.5 },
+          shain:{ label:"社員割引（購入券） 5割引", rate:0.5 }
         };
-        var DISC_ORDER = ["none","gaku","jipangu2","jipangu3","wheel"];
+        var DISC_ORDER = ["none","gaku","shinsho","shintaiH","shintaiK","chitekiT","chitekiH","chitekiK","seishinT","seishinH","seishinK","hikyu","wheel","jipangu2","jipangu3","kyujitsu05","kyujitsu30","share","shareT2","shareE4","share5","shain"];
         var DOW = ["日","月","火","水","木","金","土"];
         var ex = {
           from: null, to: null, target: "from",
@@ -9118,29 +9402,10 @@
         var ra = { via: [], shin: true, kippu18: false, origin: "ticket", kana: "", candidates: [] };
 
         function shortestBan(from, to, banned){
-          var dist = {}, prev = {}, seen = {};
-          STATION_IDS.forEach(function(id){ dist[id] = Infinity; });
-          if (banned[from] || banned[to]) return null;
-          dist[from] = 0;
-          while (true){
-            var u = null, best = Infinity;
-            for (var si = 0; si < STATION_IDS.length; si++){
-              var sid = STATION_IDS[si];
-              if (!seen[sid] && !banned[sid] && dist[sid] < best){ best = dist[sid]; u = sid; }
-            }
-            if (u === null) break;
-            seen[u] = true;
-            if (u === to) break;
-            ADJ[u].forEach(function(e){
-              if (banned[e.to]) return;
-              var nd = dist[u] + e.km;
-              if (nd < dist[e.to] - 1e-9){ dist[e.to] = nd; prev[e.to] = u; }
-            });
-          }
-          if (dist[to] === Infinity) return null;
-          var path = [to], cur = to;
-          while (cur !== from){ cur = prev[cur]; if (cur === undefined) return null; path.unshift(cur); }
-          return { km: Math.round(dist[to] * 10) / 10, path: path };
+          /* 高速化：本体側のヒープ版ダイクストラ（dijkstraHeap）に委譲する。
+             従来の全駅線形スキャン版と同じ経路・キロを返す */
+          var r = dijkstraHeap(from, to, function(u){ return ADJ[u]; }, function(u, e){ return e.km; }, banned || {});
+          return r ? { km: Math.round(r.dist * 10) / 10, path: r.path } : null;
         }
         function routeThrough(from, vias, to){
           var nodes = [from].concat(vias).concat([to]);
@@ -9439,6 +9704,14 @@
           say(ra.kippu18 ? "経路条件：18切符（青春18きっぷ）にしました。JR在来線と特例区間だけで結べる経路だけを表示します。「経路候補を表示」で候補を更新できます。" : "経路条件：18切符を解除しました。「経路候補を表示」で候補を更新できます。");
         });
         renderRaVia();
+        /* 「初めから」ボタン：経由駅・経路条件・候補をクリアして最初から入力し直す */
+        $("raReset").addEventListener("click", function(){
+          ra.via = []; ra.candidates = [];
+          setShin(true); setKippu18(false);
+          renderRaVia();
+          var box = $("raCandidates"); if (box) box.innerHTML = "";
+          say("経路検索：経由駅・経路条件（新幹線利用／18切符）・経路候補をクリアしました。初めから入力してください。");
+        });
 
         /* --- 経路入力（MR式）のカナコード表示 --- */
         function toKatakana(s){
@@ -9572,16 +9845,32 @@
           if (typeof renderAll === "function") renderAll();
           return true;
         };
+        /* 割引種別：マルス券の割引印章（https://mars.saloon.jp/discount01.shtml ほか
+           同サイトの割引印章ページ）による。単独割引・学割・ジパング・大人の休日は
+           片道100kmを超える区間（＝101km以上）が条件。介護者付本人・介護者は距離制限なし。 */
         var DISCS = {
           none: null,
           gaku: { rate: 0.2, label: "学割", minKm: 101 },
-          jipangu2: { rate: 0.2, label: "ジパング2割", minKm: 0 },
-          jipangu3: { rate: 0.3, label: "ジパング3割", minKm: 0 },
+          shinsho: { rate: 0.5, label: "身体障害者単独", minKm: 101 },
+          shintaiH: { rate: 0.5, label: "身体障害者（介護者付本人）", minKm: 0 },
+          shintaiK: { rate: 0.5, label: "身体障害者介護者", minKm: 0 },
+          chitekiT: { rate: 0.5, label: "知的障害者単独", minKm: 101 },
+          chitekiH: { rate: 0.5, label: "知的障害者（介護者付本人）", minKm: 0 },
+          chitekiK: { rate: 0.5, label: "知的障害者介護者", minKm: 0 },
+          seishinT: { rate: 0.5, label: "精神障害者単独（健割）", minKm: 101 },
+          seishinH: { rate: 0.5, label: "精神障害者（介護者付本人・福割）", minKm: 0 },
+          seishinK: { rate: 0.5, label: "精神障害者介護者（付割）", minKm: 0 },
+          hikyu: { rate: 0.5, label: "被救護者割引", minKm: 0 },
           wheel: { rate: 0.5, label: "車椅子割引", minKm: 0 },
-          shinsho: { rate: 0.5, label: "身障（単独）", minKm: 0 },
-          kyujitsu05: { rate: 0.05, label: "大人休日05", minKm: 0 },
-          kyujitsu30: { rate: 0.3, label: "大人休日30", minKm: 0 },
-          share: { rate: 0.1, label: "株主優待", minKm: 0 }
+          jipangu2: { rate: 0.2, label: "ジパング2割", minKm: 101 },
+          jipangu3: { rate: 0.3, label: "ジパング3割", minKm: 101 },
+          kyujitsu05: { rate: 0.05, label: "大人の休日05（ミドル）", minKm: 101 },
+          kyujitsu30: { rate: 0.3, label: "大人の休日30（ジパング）", minKm: 101 },
+          share: { rate: 0.1, label: "株主優待1割（JR東海1枚）", minKm: 0 },
+          shareT2: { rate: 0.2, label: "株主優待2割（JR東海2枚）", minKm: 0 },
+          shareE4: { rate: 0.4, label: "株主優待4割（JR東日本）", minKm: 0 },
+          share5: { rate: 0.5, label: "株主優待5割（JR西日本）", minKm: 0 },
+          shain: { rate: 0.5, label: "社員割引（購入券）", minKm: 0 }
         };
 
         /* ---------- 表示同期 ---------- */
@@ -9986,9 +10275,9 @@
               $("changeInfo").textContent = "原券金額を ¥" + yen(total) + " として記録しました。区間・日付を変更して再計算すると差額を表示します。";
             } else {
               var diff = total - fx.origTotal;
-              insertBdRow("乗車変更 差額（変更後 − 原券 ¥" + yen(fx.origTotal) + "）", (diff >= 0 ? "＋¥" : "－¥") + yen(Math.abs(diff)), "disc");
-              $("changeInfo").textContent = "原券 ¥" + yen(fx.origTotal) + " → 変更後 ¥" + yen(total) + " ／ 差額 " + (diff >= 0 ? "＋¥" : "－¥") + yen(Math.abs(diff)) + (diff > 0 ? "（追加でお支払い）" : diff < 0 ? "（払い戻し）" : "（差額なし）");
-              say("乗車変更：変更後の金額は ¥" + yen(total) + "、原券との差額は " + (diff >= 0 ? "＋¥" : "－¥") + yen(Math.abs(diff)) + " です。");
+              insertBdRow("乗車変更 差額（変更後 − 原券 ¥" + yen(fx.origTotal) + "）", diff > 0 ? "＋¥" + yen(diff) : diff < 0 ? "返金 ¥" + yen(-diff) : "¥0", "disc");
+              $("changeInfo").textContent = "原券 ¥" + yen(fx.origTotal) + " → 変更後 ¥" + yen(total) + " ／ 差額 " + (diff > 0 ? "＋¥" + yen(diff) + "（追加でお支払い）" : diff < 0 ? "返金 ¥" + yen(-diff) + "（払い戻し）" : "¥0（差額なし）");
+              say("乗車変更：変更後の金額は ¥" + yen(total) + "、原券との差額は " + (diff > 0 ? "＋¥" + yen(diff) : diff < 0 ? "返金 ¥" + yen(-diff) : "¥0") + " です。");
             }
           }
           if (state.mode === "km" && window.__kmClass && window.__kmClass.label){
@@ -10493,8 +10782,8 @@
         function yen(n){ return Number(n || 0).toLocaleString("ja-JP"); }
         var chg = { target: "from", kana: "", noPrint: false, orig: null };
         window.__changeItem = null;
-        var DISC_LABELS = { none: "割引なし", gaku: "学割", jipangu2: "ジパング2割", jipangu3: "ジパング3割", wheel: "車椅子割引", shinsho: "身障（単独）", kyujitsu05: "大人休日05", kyujitsu30: "大人休日30", share: "株主優待" };
-        var DISC_CYCLE = ["none", "gaku", "jipangu3", "shinsho", "kyujitsu05", "kyujitsu30", "wheel"];
+        var DISC_LABELS = { none: "割引なし", gaku: "学割", jipangu2: "ジパング2割", jipangu3: "ジパング3割", wheel: "車椅子割引", shinsho: "身体障害者単独", shintaiH: "身体障害者（介護者付本人）", shintaiK: "身体障害者介護者", chitekiT: "知的障害者単独", chitekiH: "知的障害者（介護者付本人）", chitekiK: "知的障害者介護者", seishinT: "精神障害者単独（健割）", seishinH: "精神障害者（介護者付本人・福割）", seishinK: "精神障害者介護者（付割）", hikyu: "被救護者割引", kyujitsu05: "大人の休日05（ミドル）", kyujitsu30: "大人の休日30（ジパング）", share: "株主優待1割（JR東海1枚）", shareT2: "株主優待2割（JR東海2枚）", shareE4: "株主優待4割（JR東日本）", share5: "株主優待5割（JR西日本）", shain: "社員割引（購入券）" };
+        var DISC_CYCLE = ["none", "gaku", "shinsho", "shintaiH", "shintaiK", "chitekiT", "chitekiH", "chitekiK", "seishinT", "seishinH", "seishinK", "hikyu", "wheel", "jipangu2", "jipangu3", "kyujitsu05", "kyujitsu30", "share", "shareT2", "shareE4", "share5", "shain"];
         function fxBtn(sel){ return document.querySelector(sel); }
         function curDiscKey(){
           var on = document.querySelector('#fxDiscGrid [data-disc].fx-on');
@@ -10630,6 +10919,19 @@
         }
         $("chgAbort").addEventListener("click", abortChange);
         $("chgAbortHead").addEventListener("click", abortChange);
+        /* 「初めから」ボタン：この画面の中で、原券と計算結果を消して最初からやり直す
+           （中止と違い、乗車券画面へは戻らない） */
+        $("chgReset").addEventListener("click", function(){
+          window.__changeItem = null;
+          chg.orig = null;
+          chg.target = "from";
+          $("chgResultBody").innerHTML = "";
+          $("chgPlaceholder").hidden = false;
+          var sb = $("chgSendBtn"); if (sb) sb.disabled = true;
+          var note = $("baNoteChg"); if (note) note.hidden = true;
+          renderChg();
+          say("乗車変更：原券と計算結果をクリアしました。初めから入力してください（まず原券の区間を入力して「原券内容表示」で記録します）。");
+        });
         $("chgShowOrig").addEventListener("click", function(){
           var snap = snapshotOrigFromTicket();
           if (snap){ chg.orig = snap; renderOrigBody(); say("原券内容を表示しました。"); return; }
@@ -10671,12 +10973,12 @@
             $("chgPlaceholder").hidden = true;
             var ap = el("div", "amount-panel");
             var left = el("div");
-            left.appendChild(el("div", "a-cap", diff > 0 ? "差額（追加徴収）" : diff < 0 ? "差額（払戻し）" : "差額（なし）"));
+            left.appendChild(el("div", "a-cap", diff > 0 ? "差額（追加徴収）" : diff < 0 ? "返金（差額払戻し）" : "差額（なし）"));
             left.appendChild(el("div", "a-sub", "変更後 ¥" + yen(newTotal) + " － 原券 ¥" + yen(chg.orig.total)));
             ap.appendChild(left);
             var av = el("div", "a-val");
             av.innerHTML = "";
-            var sm = el("small", null, "¥"); av.appendChild(sm);
+            var sm = el("small", null, diff < 0 ? "返金 ¥" : "¥"); av.appendChild(sm);
             av.appendChild(el("span", null, yen(Math.abs(diff))));
             ap.appendChild(av);
             body.appendChild(ap);
@@ -10709,9 +11011,9 @@
             tk.appendChild(tb);
             var pf = el("div", "ticket-perfo");
             var pfL = el("div");
-            pfL.appendChild(el("div", "note", diff > 0 ? "追加でお支払いいただく金額" : diff < 0 ? "払戻額" : "差額"));
+            pfL.appendChild(el("div", "note", diff > 0 ? "追加でお支払いいただく金額" : diff < 0 ? "返金額" : "差額"));
             var fb = el("div", "fare-big");
-            fb.appendChild(el("small", null, "¥"));
+            fb.appendChild(el("small", null, diff < 0 ? "返金 ¥" : "¥"));
             fb.appendChild(el("span", null, yen(Math.abs(diff))));
             pfL.appendChild(fb);
             pf.appendChild(pfL);
@@ -10729,7 +11031,7 @@
             }
             brow("原券（" + chg.orig.from + " → " + chg.orig.to + "）", "¥" + yen(chg.orig.total));
             brow("変更後（" + (($("tkFrom") || {}).textContent || "") + " → " + (($("tkTo") || {}).textContent || "") + "）", "¥" + yen(newTotal));
-            brow(diff >= 0 ? "差額（追加徴収）" : "差額（払戻し・手数料なし）", (diff >= 0 ? "＋¥" : "－¥") + yen(Math.abs(diff)));
+            brow(diff > 0 ? "差額（追加徴収）" : diff < 0 ? "返金（差額払戻し・手数料なし）" : "差額（なし）", diff > 0 ? "＋¥" + yen(diff) : diff < 0 ? "返金 ¥" + yen(-diff) : "¥0");
             bd.appendChild(tbl);
             body.appendChild(bd);
             window.__changeItem = {
@@ -10945,11 +11247,19 @@
           var left = overlay.querySelector(".ks-left");
           var right = overlay.querySelector(".ks-right");
           if (left){
-            var title = left.querySelector(".ks-title"); if (title) ksKanaPart.appendChild(title);
-            var tgt = $("ksSTarget"); if (tgt) ksKanaPart.appendChild(tgt);
+            /* 見出し「カナ検索」と対象案内（「発駅を選んでください」等）は
+               別々の行に積まず、.ks-title-line で包んで「カナ検索　発駅を
+               選んでください」の形で同じ1行に並べる */
+            var titleLine = document.createElement("div");
+            titleLine.className = "ks-title-line";
+            var title = left.querySelector(".ks-title"); if (title) titleLine.appendChild(title);
+            var tgt = $("ksSTarget"); if (tgt) titleLine.appendChild(tgt);
+            ksKanaPart.appendChild(titleLine);
             var rows = left.querySelectorAll(".ks-row");
             if (rows[0]) ksKanaPart.appendChild(rows[0]);
-            var kb = left.querySelector(".kb-input-row"); if (kb) ksKanaPart.appendChild(kb);
+            /* 読みの説明文（.merged-hint）はカナ入力の一番下へ移動する
+               （この時点では保持だけして、カナ表の後に append する） */
+            var kb = left.querySelector(".kb-input-row, .merged-hint");
             if (rows[1]) ksKanaPart.appendChild(rows[1]);
             var info = $("ksSInfo"); if (info) ksCandPart.appendChild(info);
             var leg = $("ksSLegend"); if (leg) ksCandPart.appendChild(leg);
@@ -10957,6 +11267,7 @@
             var note = $("ksSNote"); if (note) ksCandPart.appendChild(note);
           }
           if (right) ksKanaPart.appendChild(right);
+          if (kb) ksKanaPart.appendChild(kb);
           kanaStore.appendChild(ksKanaPart);
           kanaStore.appendChild(ksCandPart);
           overlay.hidden = true;
@@ -11064,19 +11375,26 @@
           });
         }
         function renderKS(){
-          var display = $("ksSDisplay"), info = $("ksSInfo"), grid = $("ksSGrid"), count = $("ksSCount");
-          if (!display || !info || !grid) return;
-          if (KS.kana){ display.textContent = KS.kana; display.classList.remove("empty"); }
-          else { display.textContent = "駅名の読みを入力"; display.classList.add("empty"); }
+          var info = $("ksSInfo"), grid = $("ksSGrid"), count = $("ksSCount");
+          if (!info || !grid) return;
+          /* 統合した読み欄：カナ表・キーボード共通の入力欄そのものに読みを表示する */
           var input = $("ksSInput");
           if (input && document.activeElement !== input && input.value !== KS.kana) input.value = KS.kana;
           var q = normKanaS(KS.kana);
           var list = [];
-          Object.keys(STATIONS).forEach(function(id){
+          /* 高速化：正規化済みの読みは初回だけ全駅分を作ってキャッシュする
+             （従来はキー入力のたびに全駅へ正規表現の正規化をかけていた） */
+          if (!renderKS._nk){
+            var nkMap2 = {};
+            STATION_IDS.forEach(function(id){ nkMap2[id] = normKanaS(STATIONS[id].k); });
+            renderKS._nk = nkMap2;
+          }
+          var NKS = renderKS._nk;
+          STATION_IDS.forEach(function(id){
             var st = STATIONS[id];
             if (KS.restrict && !KS.restrict[id]) return;
             if (KS.region >= 0 && st.r !== KS.region) return;
-            if (KS.kana && normKanaS(st.k).indexOf(q) !== 0) return;
+            if (KS.kana && NKS[id].indexOf(q) !== 0) return;
             list.push(id);
           });
           list.sort(function(a, b){ return STATIONS[a].k < STATIONS[b].k ? -1 : 1; });
@@ -11193,7 +11511,13 @@
           KS.region = -1;
           setLevelS(1);
           $("ksSTitle").textContent = opts.title || "駅名を選んでください";
-          if (opts.target) $("ksSTarget").innerHTML = opts.target;
+          if (opts.target){
+            var tgtEl = $("ksSTarget");
+            tgtEl.innerHTML = opts.target;
+            /* 「発駅を選んでください」等の短い案内は1行に収める（2行に
+               折り返して場所を取らないように）。長い案内は従来どおり折り返す。 */
+            tgtEl.classList.toggle("ks-one-line", (tgtEl.textContent || "").length <= 20);
+          }
           if (opts.note) $("ksSNote").textContent = opts.note;
           KS.open = true;
           ksHostOpen();
@@ -11356,12 +11680,29 @@
         function fmtKm(v){ return (Math.round((v || 0) * 10) / 10).toFixed(1) + "km"; }
         function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
         var DOW = ["日","月","火","水","木","金","土"];
+        /* 割引種別：マルス券の割引印章（mars.saloon.jp）による（乗車券フルキーと共通） */
         var DISCS = {
           gaku: { rate: 0.2, label: "学割", minKm: 101 },
-          jipangu2: { rate: 0.2, label: "ジパング2割" },
-          jipangu3: { rate: 0.3, label: "ジパング3割" },
-          wheel: { rate: 0.5, label: "車椅子割引" },
-          share: { rate: 0.1, label: "株主優待" }
+          shinsho: { rate: 0.5, label: "身体障害者単独", minKm: 101 },
+          shintaiH: { rate: 0.5, label: "身体障害者（介護者付本人）", minKm: 0 },
+          shintaiK: { rate: 0.5, label: "身体障害者介護者", minKm: 0 },
+          chitekiT: { rate: 0.5, label: "知的障害者単独", minKm: 101 },
+          chitekiH: { rate: 0.5, label: "知的障害者（介護者付本人）", minKm: 0 },
+          chitekiK: { rate: 0.5, label: "知的障害者介護者", minKm: 0 },
+          seishinT: { rate: 0.5, label: "精神障害者単独（健割）", minKm: 101 },
+          seishinH: { rate: 0.5, label: "精神障害者（介護者付本人・福割）", minKm: 0 },
+          seishinK: { rate: 0.5, label: "精神障害者介護者（付割）", minKm: 0 },
+          hikyu: { rate: 0.5, label: "被救護者割引", minKm: 0 },
+          wheel: { rate: 0.5, label: "車椅子割引", minKm: 0 },
+          jipangu2: { rate: 0.2, label: "ジパング2割", minKm: 101 },
+          jipangu3: { rate: 0.3, label: "ジパング3割", minKm: 101 },
+          kyujitsu05: { rate: 0.05, label: "大人の休日05（ミドル）", minKm: 101 },
+          kyujitsu30: { rate: 0.3, label: "大人の休日30（ジパング）", minKm: 101 },
+          share: { rate: 0.1, label: "株主優待1割（JR東海1枚）", minKm: 0 },
+          shareT2: { rate: 0.2, label: "株主優待2割（JR東海2枚）", minKm: 0 },
+          shareE4: { rate: 0.4, label: "株主優待4割（JR東日本）", minKm: 0 },
+          share5: { rate: 0.5, label: "株主優待5割（JR西日本）", minKm: 0 },
+          shain: { rate: 0.5, label: "社員割引（購入券）", minKm: 0 }
         };
         var PAYS = ["現金", "クレジット", "ICカード"];
         function today0(){ var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
@@ -11378,7 +11719,10 @@
           date: today0(),
           disc: null,              /* DISCSの要素＋key */
           pay: "現金", payLater: false,
+          origDate: "", addonRound: 0,
           carry: false, memo: "",
+          change: { active: false, orig: null, suppressDiff: false },
+          lastCalc: null,          /* 直近の計算結果の要約（原券の記録に使う） */
           mr: { nodes: [], lines: [], pending: null, step: "start", finished: false },
           numTarget: "adult", numBuf: "",
           view: "full"
@@ -11403,29 +11747,10 @@
           return false;
         }
         function shortestBan(from, to, banned){
-          var dist = {}, prev = {}, seen = {};
-          STATION_IDS.forEach(function(id){ dist[id] = Infinity; });
-          if (banned[from] || banned[to]) return null;
-          dist[from] = 0;
-          while (true){
-            var u = null, best = Infinity;
-            for (var si = 0; si < STATION_IDS.length; si++){
-              var sid = STATION_IDS[si];
-              if (!seen[sid] && !banned[sid] && dist[sid] < best){ best = dist[sid]; u = sid; }
-            }
-            if (u === null) break;
-            seen[u] = true;
-            if (u === to) break;
-            ADJ[u].forEach(function(e){
-              if (banned[e.to]) return;
-              var nd = dist[u] + e.km;
-              if (nd < dist[e.to] - 1e-9){ dist[e.to] = nd; prev[e.to] = u; }
-            });
-          }
-          if (dist[to] === Infinity) return null;
-          var path = [to], cur = to;
-          while (cur !== from){ cur = prev[cur]; if (cur === undefined) return null; path.unshift(cur); }
-          return { km: Math.round(dist[to] * 10) / 10, path: path };
+          /* 高速化：本体側のヒープ版ダイクストラ（dijkstraHeap）に委譲する。
+             従来の全駅線形スキャン版と同じ経路・キロを返す */
+          var r = dijkstraHeap(from, to, function(u){ return ADJ[u]; }, function(u, e){ return e.km; }, banned || {});
+          return r ? { km: Math.round(r.dist * 10) / 10, path: r.path } : null;
         }
         function adultFareOf(path){
           var fp = fareForPath(path);
@@ -11462,8 +11787,34 @@
             "／割引＝" + (otn.disc ? esc(otn.disc.label) : "なし") +
             "／支払＝<span class=\"fx-pay\">" + esc(payText()) + "</span>" +
             "／往路経由＝" + esc(viaTxt) +
-            (otn.trip === "round" ? "／復路経由＝" + (otn.viaRet.length ? esc(otn.viaRet.map(function(lid){ return LINE_MAP[lid].def.name; }).join("・")) : "（往路と同じ）") : "");
+            (otn.trip === "round" ? "／復路経由＝" + (otn.viaRet.length ? esc(otn.viaRet.map(function(lid){ return LINE_MAP[lid].def.name; }).join("・")) : "（往路と同じ）") : "") +
+            (otn.addonRound > 0 ? "／復路運賃加算＝¥" + otn.addonRound.toLocaleString("ja-JP") : "") +
+            (otn.origDate ? "／原券発行日＝" + esc(otn.origDate) : "") +
+            (otn.change.active && otn.change.orig ? "／乗車変更＝モード中（原券 " + esc(otn.change.orig.from) + " → " + esc(otn.change.orig.to) + " ¥" + Number(otn.change.orig.total).toLocaleString("ja-JP") + "）" : "");
           var pl = $("otnPayLabel"); if (pl) pl.textContent = otn.pay;
+          /* フルキーの日付サブタイトル（本日・明日・明後日・1ヶ月後の日付）と選択状態を同期 */
+          scr.querySelectorAll("[data-odate]").forEach(function(el){
+            var off = parseInt(el.getAttribute("data-odate"), 10) || 0;
+            var d = today0(); d.setDate(d.getDate() + off);
+            el.textContent = (d.getMonth() + 1) + "/" + d.getDate() + "（" + DOW[d.getDay()] + "）";
+          });
+          scr.querySelectorAll("#otnFnGrid [data-ofx]").forEach(function(b){
+            var fn = b.getAttribute("data-ofx"), on = null;
+            if (fn === "pay-set") on = b.getAttribute("data-pay") === otn.pay;
+            else if (fn === "pri-zai") on = otn.pri === "zai";
+            else if (fn === "pri-kan") on = otn.pri === "kan";
+            else if (fn === "pri-18") on = otn.pri === "18";
+            else if (fn === "oneway") on = otn.trip === "oneway";
+            else if (fn === "round") on = otn.trip === "round";
+            else if (fn === "mr") on = otn.mode === "mr";
+            else if (fn === "disc-direct") on = !!(otn.disc && otn.disc.key === b.getAttribute("data-disc-key"));
+            else if (fn === "date"){
+              var off2 = parseInt(b.getAttribute("data-off"), 10) || 0;
+              var dd = today0(); dd.setDate(dd.getDate() + off2);
+              on = dd.getFullYear() === otn.date.getFullYear() && dd.getMonth() === otn.date.getMonth() && dd.getDate() === otn.date.getDate();
+            }
+            if (on !== null){ b.classList.toggle("fx-on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }
+          });
         }
         function renderRouteInfo(){
           var el = $("otnRouteInfo");
@@ -11640,7 +11991,7 @@
 
         /* ---------- パネル開閉（フルキー下） ---------- */
         function openPanel(id){
-          ["otnCalPanel", "otnDiscPanel", "otnAccountPanel", "otnExtraPanel"].forEach(function(p){ $(p).hidden = p !== id; });
+          ["otnCalPanel", "otnDiscPanel", "otnAccountPanel", "otnExtraPanel", "otnOrigPanel", "otnAddonPanel"].forEach(function(p){ $(p).hidden = p !== id; });
           if (id){ var el = $(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
         }
         function closePanels(){ openPanel(null); }
@@ -11648,6 +11999,31 @@
         $("otnDiscClose").addEventListener("click", closePanels);
         $("otnAccountClose").addEventListener("click", closePanels);
         $("otnExtraClose").addEventListener("click", closePanels);
+        $("otnOrigClose").addEventListener("click", closePanels);
+        $("otnAddonClose").addEventListener("click", closePanels);
+        $("otnOrigSet").addEventListener("click", function(){
+          var v = $("otnOrigInput").value;
+          if (!v){ say("原券発行日：日付を選んでください。"); return; }
+          otn.origDate = v; closePanels(); renderStatus();
+          if ($("otnResultZone").classList.contains("show")) doCalc();
+          say("原券発行日を " + v + " に設定しました。券面イメージに表示されます。");
+        });
+        $("otnOrigClear").addEventListener("click", function(){
+          otn.origDate = ""; $("otnOrigInput").value = ""; renderStatus();
+          if ($("otnResultZone").classList.contains("show")) doCalc();
+          say("原券発行日を消しました。");
+        });
+        $("otnAddonSet").addEventListener("click", function(){
+          var amt = Math.max(0, Math.min(999990, parseInt($("otnAddonInput").value || "0", 10) || 0));
+          otn.addonRound = amt; closePanels(); renderStatus();
+          if ($("otnResultZone").classList.contains("show")) doCalc();
+          say("復路運賃加算を ¥" + amt.toLocaleString("ja-JP") + " に設定しました。" + (amt === 0 ? "（加算なし）" : "往復の合計に加算されます。"));
+        });
+        $("otnAddonClear").addEventListener("click", function(){
+          otn.addonRound = 0; $("otnAddonInput").value = ""; renderStatus();
+          if ($("otnResultZone").classList.contains("show")) doCalc();
+          say("復路運賃加算を消しました（0円）。");
+        });
         document.addEventListener("keydown", function(e){
           if (e.key !== "Escape" || scr.hidden) return;
           var ko = $("kanaOverlay"); if (ko && !ko.hidden) return;
@@ -11657,6 +12033,10 @@
         /* ---------- 結果の表示／消去 ---------- */
         function hideResult(){
           otnSplitCleanup();
+          window.__otnItem = null;
+          otn.lastCalc = null;
+          var dp = $("otnDiffPanel"); if (dp) dp.hidden = true;
+          var tg = $("otnTkTag"); if (tg) tg.textContent = "ワンタッチ通常";
           $("otnResultZone").classList.remove("show");
           $("otnErr").classList.remove("show");
         }
@@ -11667,6 +12047,146 @@
           say(msg);
           e.focus();
         }
+
+        /* ---------- 乗車変更（ワンタッチ通常の中で完結） ----------
+           フルキーの「乗車変更」から開始する。この画面で計算した乗車券
+           （分割発売の組も含む）を原券として記録し、区間・経由・乗車日・
+           人数・割引などを変更して「乗変発券」で再計算すると、変更後の
+           運賃と原券との差額（追加徴収／払戻し・手数料なし）を表示する。
+           差額分は「一括発券に追加」でキューへ入れられる（総額は差額）。
+           まだ計算していないときは、現在の入力で一度計算して原券にする。 */
+        function captureOrig(){
+          if (!otn.lastCalc) return null;
+          var lc = otn.lastCalc;
+          return {
+            total: lc.total, from: lc.from, to: lc.to, via: lc.via || "",
+            km: lc.km || "", paxText: lc.paxText || "", kindText: lc.kindText || "",
+            dateText: lc.dateText || "", splitCount: lc.splitCount || 0,
+            origDate: otn.origDate || "",
+            discLabel: otn.disc ? otn.disc.label : "",
+            payText: payText()
+          };
+        }
+        function renderChangeBox(){
+          var on = !!(otn.change.active && otn.change.orig);
+          $("otnChangeBox").hidden = !on;
+          var btn = scr.querySelector('[data-ofx="change"]');
+          if (btn) btn.classList.toggle("fx-on", on);
+          var sub = $("otnChangeBtnSub");
+          if (sub) sub.textContent = on ? "原券 ¥" + Number(otn.change.orig.total).toLocaleString("ja-JP") + "・差額計算中" : "原券を記録して差額表示";
+          if (!on) return;
+          var o = otn.change.orig;
+          function row(k, v){ return "<tr><td>" + esc(k) + '</td><td class="r">' + esc(v) + "</td></tr>"; }
+          var html = "<table>";
+          html += row("区間", o.from + " → " + o.to + (o.splitCount ? "（分割発売 全" + o.splitCount + "枚）" : ""));
+          if (o.via) html += row("経由", o.via);
+          if (o.km) html += row("営業キロ", o.km);
+          if (o.dateText) html += row("使用日（乗車日）", o.dateText);
+          if (o.paxText) html += row("人員", o.paxText);
+          if (o.kindText) html += row("種類", o.kindText);
+          if (o.discLabel) html += row("割引", o.discLabel);
+          if (o.origDate) html += row("原券発行日", o.origDate);
+          html += '<tr class="total"><td>原券金額</td><td class="r">¥' + Number(o.total).toLocaleString("ja-JP") + "</td></tr>";
+          html += "</table>";
+          $("otnChangeOrigBody").innerHTML = html;
+        }
+        function startChange(){
+          if (otn.change.active && otn.change.orig){
+            renderChangeBox();
+            var box = $("otnChangeBox"); if (box) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            say("乗車変更モード中です。原券は " + otn.change.orig.from + " → " + otn.change.orig.to + " ¥" + Number(otn.change.orig.total).toLocaleString("ja-JP") + " です。変更後の内容に直して「乗変発券 ― 差額を計算する」を押してください。中止するときは「乗変を中止」です。");
+            return;
+          }
+          var orig = captureOrig();
+          if (!orig){
+            var canCalc = (otn.mode === "mr" && otn.mr.finished) || (otn.from && otn.to && otn.from !== otn.to);
+            if (!canCalc){
+              say("乗車変更：まず原券となる乗車券の区間（発駅・着駅）を入力してください。入力済みの場合は「発売」で計算すると、その券が原券になります。");
+              if (otn.mode !== "mr") openKana("from");
+              return;
+            }
+            doCalc();
+            orig = captureOrig();
+            if (!orig){ say("乗車変更：原券の計算ができませんでした。区間・経路を確認してください。"); return; }
+            otn.change.active = true; otn.change.orig = orig;
+            renderChangeBox(); renderStatus();
+            say("乗車変更：現在の入力を原券として記録しました（" + orig.from + " → " + orig.to + " ¥" + Number(orig.total).toLocaleString("ja-JP") + "）。次に変更後の区間・経由・乗車日・人数・割引などを直して「乗変発券」を押すと差額を表示します。");
+            return;
+          }
+          otn.change.active = true; otn.change.orig = orig;
+          renderChangeBox(); renderStatus();
+          say("乗車変更：計算済みの券を原券として記録しました（" + orig.from + " → " + orig.to + " ¥" + Number(orig.total).toLocaleString("ja-JP") + "）。変更後の内容に直して「乗変発券」を押すと差額を表示します。区間だけでなく、経由・乗車日・人数・片道／往復・割引の変更も差額に反映されます。");
+        }
+        function cancelChange(){
+          otn.change.active = false; otn.change.orig = null; otn.change.suppressDiff = false;
+          hideResult();
+          renderChangeBox(); renderStatus();
+          say("乗車変更を中止しました。原券の記録を取り消しました。通常の発売として計算し直せます。");
+        }
+        function recaptureOrig(){
+          var orig = captureOrig();
+          if (!orig){ say("原券を再記録：先に変更後の内容で計算し、その結果を表示してから押してください。"); return; }
+          otn.change.orig = orig; otn.change.active = true;
+          /* 表示中の結果をそのまま新しい原券として表示し直す（差額表示は消し、一括発券用の項目も通常の計算結果に戻す） */
+          otn.change.suppressDiff = true;
+          doCalc();
+          if (!$("otnResultZone").classList.contains("show")) otn.change.suppressDiff = false;
+          renderChangeBox(); renderStatus();
+          say("原券を再記録しました（" + orig.from + " → " + orig.to + " ¥" + Number(orig.total).toLocaleString("ja-JP") + "）。変更後の内容に直して「乗変発券」を押してください。");
+        }
+        function doChangeCalc(){
+          if (!otn.change.active || !otn.change.orig){ startChange(); return; }
+          doCalc();
+        }
+        /* 計算成功のたびに呼ばれる：乗変モード中なら差額を表示し、
+           一括発券用の項目を「差額分」の乗変券に差し替える */
+        function afterChangeCalc(newTotal, fromName, toName){
+          var panel = $("otnDiffPanel");
+          if (otn.change.suppressDiff){
+            otn.change.suppressDiff = false;
+            if (panel) panel.hidden = true;
+            var tg0 = $("otnTkTag"); if (tg0) tg0.textContent = "ワンタッチ通常";
+            return;
+          }
+          if (!otn.change.active || !otn.change.orig){
+            if (panel) panel.hidden = true;
+            return;
+          }
+          var o = otn.change.orig;
+          var diff = newTotal - o.total;
+          panel.hidden = false;
+          panel.className = "otn-diff " + (diff > 0 ? "collect" : diff < 0 ? "refund" : "none");
+          $("otnDiffCap").textContent = "乗車変更 " + (diff > 0 ? "差額（追加徴収）" : diff < 0 ? "返金（差額払戻し）" : "差額（なし）");
+          $("otnDiffSub").textContent = "変更後 " + yenS(newTotal) + " － 原券 " + yenS(o.total) + "（" + o.from + " → " + o.to + "）" + (diff < 0 ? "／差額の払戻しに手数料はかかりません" : diff > 0 ? "／不足分を追加で収受します" : "／変更後の運賃は原券と同額です");
+          var dcur = $("otnDiffCur"); if (dcur) dcur.textContent = diff < 0 ? "返金 ¥" : "¥";
+          $("otnDiffVal").textContent = Number(Math.abs(diff)).toLocaleString("ja-JP");
+          var tg = $("otnTkTag"); if (tg) tg.textContent = "ワンタッチ通常・乗変";
+          var tbl = $("otnBdTable");
+          if (tbl){
+            tbl.innerHTML += '<tr><td>原券（' + esc(o.from) + " → " + esc(o.to) + '）</td><td class="r">' + esc(yenS(o.total)) + "</td></tr>" +
+              '<tr><td>変更後（' + esc(fromName) + " → " + esc(toName) + '）</td><td class="r">' + esc(yenS(newTotal)) + "</td></tr>" +
+              '<tr class="total"><td>' + (diff > 0 ? "差額（追加徴収）" : diff < 0 ? "返金（差額払戻し・手数料なし）" : "差額（なし）") + '</td><td class="r">' + (diff > 0 ? "＋" + esc(yenS(diff)) : diff < 0 ? "返金 " + esc(yenS(-diff)) : esc(yenS(0))) + "</td></tr>";
+          }
+          window.__otnItem = {
+            kind: "乗車券（乗変）",
+            from: fromName, to: toName,
+            via: (otn.lastCalc && !otn.lastCalc.splitCount && $("otnTkVia")) ? $("otnTkVia").textContent.replace(/^経由：/, "") : "",
+            pax: otn.lastCalc ? (otn.lastCalc.paxText || "") : "",
+            kindLabel: (diff > 0 ? "乗変・追加徴収" : diff < 0 ? "乗変・差額払戻" : "乗変・差額なし") + "（ワンタッチ通常／原券 " + o.from + " → " + o.to + " " + yenS(o.total) + "）",
+            km: otn.lastCalc ? (otn.lastCalc.km || "") : "",
+            total: diff
+          };
+          var info = $("otnChangeInfo");
+          if (info) info.textContent = "変更後の運賃は " + yenS(newTotal) + "、原券 " + yenS(o.total) + " との差額は " + (diff === 0 ? "ありません" : diff > 0 ? yenS(diff) + " の追加徴収" : yenS(-diff) + " の払戻し（手数料なし）") + " です。「一括発券に追加」で差額分をキューに入れられます。続けて別の変更を試すときは、入力を直して「乗変発券」を押し直してください。表示中の券を新しい原券にするときは「原券を再記録」です。";
+          say(diff > 0
+            ? "乗変発券：変更後の運賃は " + yenS(newTotal) + "、原券 " + yenS(o.total) + " との差額 " + yenS(diff) + " を追加で収受します。「一括発券に追加」で差額分をキューに入れられます。"
+            : diff < 0
+              ? "乗変発券：変更後の運賃は " + yenS(newTotal) + "、原券との差額 " + yenS(-diff) + " を払い戻します（乗車変更の差額払戻しに手数料はかかりません）。"
+              : "乗変発券：変更後の運賃は原券と同額で、差額はありません。");
+        }
+        $("otnChangeCalc").addEventListener("click", doChangeCalc);
+        $("otnChangeCancel").addEventListener("click", cancelChange);
+        $("otnChangeRecapture").addEventListener("click", recaptureOrig);
 
         /* ---------- モード／優先 ---------- */
         function setMode(m){
@@ -12153,6 +12673,7 @@
             return { path: pp, calc: c, from: STATIONS[pp[0]].n, to: STATIONS[pp[pp.length - 1]].n, km: c.fp.eigyo, total: c.total };
           });
           var groupTotal = parts.reduce(function(s, p){ return s + p.total; }, 0);
+          if (otn.trip === "round" && otn.addonRound > 0) groupTotal += otn.addonRound;
           var reasonText = chk.outs.map(function(x){ return x.compName + "の連絡運輸区間外のため" + x.gateway + "で分割"; }).join("／");
           otnSplitCleanup();
           var zone = $("otnResultZone");
@@ -12198,6 +12719,7 @@
             if (otn.children > 0) rows += rowO((i + 1) + "枚目 こども片道運賃", yenS(c.childBase));
             rows += rowO((i + 1) + "枚目 小計（" + paxText + " × " + legs + "）", yenS(p.total));
           });
+          if (otn.trip === "round" && otn.addonRound > 0) rows += rowO("復路運賃加算", yenS(otn.addonRound));
           rows += '<tr class="total"><td>合計（全' + n + '枚）</td><td class="r">' + yenS(groupTotal) + "</td></tr>";
           $("otnBdTable").innerHTML = rows;
           var rp = "経路：" + path.map(function(id){ return STATIONS[id].n; }).join(" → ");
@@ -12209,9 +12731,24 @@
           var fine = "この経路は連絡運輸（通過連絡）を含みますが、" + esc(reasonText) + "ため、1枚の連絡乗車券としては発売せず、接続駅で分割して" + n + "枚の乗車券として発売します。各券の運賃は分割後の区間ごとに再計算した金額で、合計は全" + n + "枚の合計です。分割により、分割しない場合の連絡運賃とは金額が異なることがあります。";
           if (chk.unknowns && chk.unknowns.length) fine += "なお、" + esc(chk.unknowns.join("、")) + "については連絡運輸の範囲データが確認できないため、推測で分割せず1枚として計算しています。実際の発売可否は駅窓口でご確認ください。";
           $("otnFine").innerHTML = fine;
+          /* 一括発券に追加用：分割の組（全枚分）をキュー投入形式で保持する。
+             復路運賃加算がある場合は合計が表示と一致するよう加算分も1件として持つ */
+          window.__otnItem = parts.map(function(p, i){
+            return {
+              kind: "乗車券", from: p.from, to: p.to, via: "",
+              km: fmtKm(p.km),
+              pax: paxText, kindLabel: (otn.trip === "round" ? "往復" : "片道") + "・分割 " + (i + 1) + "/" + n + "（ワンタッチ通常）",
+              total: p.total, groupId: otnSplitSeq, groupIdx: i + 1, groupCount: n, splitReason: reasonText
+            };
+          });
+          if (otn.trip === "round" && otn.addonRound > 0){
+            window.__otnItem.push({ kind: "復路運賃加算", from: fromName, to: toName, via: "", km: "", pax: paxText, kindLabel: "復路運賃加算（ワンタッチ通常）", total: otn.addonRound });
+          }
+          otn.lastCalc = { total: groupTotal, from: fromName, to: toName, via: reasonText, km: "", paxText: paxText, kindText: (otn.trip === "round" ? "往復" : "片道") + "・分割発売 全" + n + "枚", dateText: (otn.date.getMonth() + 1) + "月" + otn.date.getDate() + "日（" + DOW[otn.date.getDay()] + "）", splitCount: n };
           zone.classList.add("show");
           $("otnErr").classList.remove("show");
           say("連絡運輸区間外のため" + n + "枚に分割して発売します。全" + n + "枚・合計 ¥" + Number(groupTotal).toLocaleString("ja-JP") + " を確認してください。");
+          afterChangeCalc(groupTotal, fromName, toName);
           zone.scrollIntoView({ behavior: "smooth", block: "start" });
         }
         /* ---------- 運賃計算（ふぁれす式データで計算） ---------- */
@@ -12263,6 +12800,8 @@
              MRルート入力・経路自動検索の候補・経由駅／経由路線指定・内蔵経路の
              呼び出しのどの入口でも、経路が決まったこの時点で判定する。 */
           otnSplitCleanup();
+          $("otnTkOrigCell").hidden = !otn.origDate;
+          if (otn.origDate) $("otnTkOrigDate").textContent = otn.origDate;
           var otnUnknowns = null;
           var otnRetPlanned = (otn.trip === "round" && otn.mode !== "mr" && otn.viaRet.join(",") !== otn.viaOut.join(","));
           if (!otnRetPlanned && pathIds && pathIds.length >= 2 && typeof window.__renrakuCheck === "function"){
@@ -12320,6 +12859,8 @@
           var adultTotal = retSep ? (adultUnit + retAdultUnit) * otn.adults : adultUnit * otn.adults * legs;
           var childTotal = otn.children > 0 ? (retSep ? (childUnit + retChildUnit) * otn.children : childUnit * otn.children * legs) : 0;
           var total = adultTotal + childTotal;
+          var addonApplied = 0;
+          if (otn.trip === "round" && otn.addonRound > 0){ addonApplied = otn.addonRound; total += addonApplied; }
           var km = route.km;
           var days = validityDays(km);
           var canStop = Math.ceil(km) > 100;
@@ -12376,6 +12917,7 @@
             if (otn.adults > 0) rows += row("大人 " + otn.adults + "人 × " + legs + "（" + (otn.trip === "round" ? "往復" : "片道") + "）", yenS(adultTotal));
             if (otn.children > 0) rows += row("こども " + otn.children + "人 × " + legs + "（" + (otn.trip === "round" ? "往復" : "片道") + "）", yenS(childTotal));
           }
+          if (addonApplied > 0) rows += row("復路運賃加算", yenS(addonApplied));
           rows += '<tr class="total"><td>合計</td><td class="r">' + yenS(total) + "</td></tr>";
           $("otnBdTable").innerHTML = rows;
 
@@ -12398,10 +12940,23 @@
             "乗車券の有効期間は片道の営業キロから算出しています（101km以上は途中下車ができます）。" +
             (notes.length ? "<br />" + esc(notes.join("")) : "") +
             (otnUnknowns ? "<br />連絡運輸の範囲を確認できなかった会社・接続（" + esc(otnUnknowns.join("、")) + "）については、推測で分割せず1枚の連絡乗車券として計算しています。実際の発売可否は駅窓口でご確認ください。" : "");
+          /* 一括発券に追加用：この計算結果をキュー投入形式で保持する
+             （「発売」の隣の「一括発券に追加」ボタン／Fキー「発信」が使う） */
+          window.__otnItem = {
+            kind: "乗車券",
+            from: fromName, to: toName,
+            via: viaLabel || "",
+            pax: "大人" + otn.adults + "人" + (otn.children ? "・こども" + otn.children + "人" : ""),
+            kindLabel: ($("otnTkKind").textContent || "") + "（ワンタッチ通常）",
+            km: fmtKm(km) + (hasLink ? "（JR " + fmtKm(fp.jrEigyo) + "／社線 " + fmtKm(fp.linkKm) + "・通過連絡）" : ""),
+            total: total
+          };
           if (window.__endInquiry) window.__endInquiry();
           $("otnResultZone").classList.add("show");
           $("otnErr").classList.remove("show");
           say("金額を確認してください（ワンタッチ通常の計算結果で、きっぷは発行されません）");
+          otn.lastCalc = { total: total, from: fromName, to: toName, via: viaLabel || "", km: fmtKm(km), paxText: $("otnTkPax").textContent, kindText: $("otnTkKind").textContent, dateText: $("otnTkUseDate").textContent, splitCount: 0 };
+          afterChangeCalc(total, fromName, toName);
           $("otnResultZone").scrollIntoView({ behavior: "smooth", block: "start" });
         }
         window.__otNormalCalc = doCalc;
@@ -12462,6 +13017,8 @@
 
         /* ---------- クリア ---------- */
         function doReset(){
+          otn.change.active = false; otn.change.orig = null; otn.change.suppressDiff = false;
+          renderChangeBox();
           var keepFrom = otn.carry ? otn.from : null, keepTo = otn.carry ? otn.to : null;
           var keepDate = otn.carry ? otn.date : today0();
           var keepDisc = otn.carry ? otn.disc : null;
@@ -12473,6 +13030,7 @@
           otn.mr.step = otn.mode === "mr" ? (keepFrom ? "line" : "start") : "start";
           if (otn.mode === "mr" && keepFrom) otn.mr.nodes = [keepFrom];
           if (!otn.carry) otn.memo = "";
+          if (!otn.carry){ otn.origDate = ""; otn.addonRound = 0; }
           viaSig = ""; mrLineSig = "";
           $("otnCandidates").innerHTML = "";
           hideResult(); closePanels(); renderAll();
@@ -12494,6 +13052,8 @@
           add("割引", otn.disc ? otn.disc.label : "なし");
           add("支払方法", payText());
           if (otn.memo) add("行先事項", otn.memo);
+          if (otn.addonRound > 0) add("復路運賃加算", "¥" + otn.addonRound.toLocaleString("ja-JP"));
+          if (otn.origDate) add("原券発行日", otn.origDate);
           $("otnAccountBody").innerHTML = lines.join("<br />");
           openPanel("otnAccountPanel");
         }
@@ -12556,6 +13116,35 @@
             otn.pay = PAYS[(i + 1) % PAYS.length];
             renderStatus(); if ($("otnResultZone").classList.contains("show")) doCalc();
             say("支払方法を「" + payText() + "」にしました。");
+          }
+          else if (fn === "pay-set"){
+            otn.pay = b.getAttribute("data-pay") || "現金";
+            renderStatus(); if ($("otnResultZone").classList.contains("show")) doCalc();
+            say("支払方法を「" + payText() + "」にしました。");
+          }
+          else if (fn === "disc-direct"){
+            var dk = b.getAttribute("data-disc-key");
+            otn.disc = DISCS[dk] ? { key: dk, rate: DISCS[dk].rate, label: DISCS[dk].label, minKm: DISCS[dk].minKm } : null;
+            document.querySelectorAll("#otnDiscGrid [data-odisc]").forEach(function(x){ x.classList.toggle("fx-on", x.getAttribute("data-odisc") === dk); });
+            renderStatus(); if ($("otnResultZone").classList.contains("show")) doCalc();
+            say("割引種別を「" + (otn.disc ? otn.disc.label : "割引なし") + "」にしました。計算すると大人のJR運賃に反映されます。");
+          }
+          else if (fn === "kana-open"){
+            if (otn.mode === "mr"){ setView("station"); say("MRルート入力中は「駅名」パネルで入力を続けてください。"); }
+            else openKana(otn.from ? "to" : "from");
+          }
+          else if (fn === "change"){ startChange(); }
+          else if (fn === "orig-date"){ $("otnOrigInput").value = otn.origDate || ""; openPanel("otnOrigPanel"); say("原券発行日指定：原券の発行日を選んで「設定する」を押してください。券面イメージに表示されます。"); }
+          else if (fn === "addon-round"){
+            if (otn.trip !== "round"){ setTrip("round"); say("復路運賃加算：往復に切り替えました。加算額を入力してください。"); }
+            $("otnAddonInput").value = otn.addonRound ? String(otn.addonRound) : "";
+            openPanel("otnAddonPanel");
+          }
+          else if (fn === "calc-km" || fn === "calc-km-other"){
+            var otherKm = fn === "calc-km-other";
+            if (window.__showScreen) window.__showScreen("ticket");
+            var mkBtn = $("modeKm"); if (mkBtn) mkBtn.click();
+            say(otherKm ? "金額入力（他社線）：キロ数計算（金額入力）を開きました。他社区間を含む場合は、駅モードで計算すると通過連絡の社線運賃が分離表示されます。キロ数計算の結果は乗車券画面に引き継がれます。" : "金額入力（自社完結）：キロ数計算（金額入力）を開きました。営業キロを入力して発売すると、その結果が乗車券画面の結果表示にそのまま引き継がれます。数字入力（テンキー）とは別の機能です。");
           }
           else if (fn === "calc") doCalc();
           else if (fn === "discount") openPanel("otnDiscPanel");
@@ -13079,13 +13668,208 @@
         renderFnButtons();
       })();
     </script>
+    <!-- ===== 電卓パネル（Fキー「電卓」で開閉） ===== -->
+    <style>
+      .calc-panel{
+        position:fixed; right:14px; bottom:14px; z-index:300; width:276px;
+        background:var(--face); border:1px solid var(--line); border-radius:6px;
+        box-shadow:0 12px 32px rgba(15,30,45,.4); padding:10px; color:var(--ink);
+      }
+      .calc-panel[hidden]{ display:none; }
+      .calc-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+      .calc-title{ font-weight:900; font-size:14px; letter-spacing:.1em; color:#17406b; }
+      .calc-close{ width:30px; min-height:30px; font-size:16px; line-height:1; padding:0; }
+      .calc-display{
+        background:#12241a; color:#c2ffd2; font-family:"IBM Plex Mono",monospace;
+        font-size:29px; font-weight:700; text-align:right; padding:7px 10px;
+        border-radius:4px; min-height:46px; box-sizing:border-box;
+        overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+      }
+      .calc-expr{
+        text-align:right; font-family:"IBM Plex Mono",monospace; font-size:12.5px;
+        color:#54656f; min-height:19px; padding:3px 2px 5px;
+        overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+      }
+      .calc-keys{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+      .calc-keys button{ min-height:47px; font-size:17px; padding:0; }
+      .calc-keys .ck-op{ background:#d9e8fa; color:#17406b; }
+      .calc-keys .ck-fn{ background:#f5e7c1; }
+      .calc-keys .ck-eq{ background:#1d4fa0; color:#fff; border-color:#173f80; }
+      .calc-note{ font-size:11px; color:#54656f; margin:8px 0 0; line-height:1.55; }
+      @media (max-width:480px){
+        .calc-panel{ right:8px; left:8px; width:auto; bottom:8px; }
+      }
+    </style>
+    <div class="calc-panel" id="calcPanel" role="dialog" aria-label="電卓" hidden>
+      <div class="calc-head">
+        <span class="calc-title">電 卓</span>
+        <button type="button" class="bevel calc-close" id="calcClose" aria-label="電卓を閉じる">×</button>
+      </div>
+      <div class="calc-display" id="calcDisplay">0</div>
+      <div class="calc-expr" id="calcExpr"></div>
+      <div class="calc-keys">
+        <button type="button" class="bevel ck-fn" data-calc="clear">C</button>
+        <button type="button" class="bevel ck-fn" data-calc="back">⌫</button>
+        <button type="button" class="bevel ck-fn" data-calc="percent">％</button>
+        <button type="button" class="bevel ck-op" data-calc="op:/">÷</button>
+        <button type="button" class="bevel" data-calc="d:7">7</button>
+        <button type="button" class="bevel" data-calc="d:8">8</button>
+        <button type="button" class="bevel" data-calc="d:9">9</button>
+        <button type="button" class="bevel ck-op" data-calc="op:*">×</button>
+        <button type="button" class="bevel" data-calc="d:4">4</button>
+        <button type="button" class="bevel" data-calc="d:5">5</button>
+        <button type="button" class="bevel" data-calc="d:6">6</button>
+        <button type="button" class="bevel ck-op" data-calc="op:-">−</button>
+        <button type="button" class="bevel" data-calc="d:1">1</button>
+        <button type="button" class="bevel" data-calc="d:2">2</button>
+        <button type="button" class="bevel" data-calc="d:3">3</button>
+        <button type="button" class="bevel ck-op" data-calc="op:+">＋</button>
+        <button type="button" class="bevel" data-calc="sign">±</button>
+        <button type="button" class="bevel" data-calc="d:0">0</button>
+        <button type="button" class="bevel" data-calc="dot">.</button>
+        <button type="button" class="bevel ck-eq" data-calc="eq">＝</button>
+      </div>
+      <p class="calc-note">キーボードでも入力できます：数字・＋ − ＊ ／ で四則演算、Enter で「＝」、Backspace で1字消去、Esc で閉じます。</p>
+    </div>
+    <script>
+      /* ================= 電卓（Fキー「電卓」） =================
+         四則演算ができる電卓パネル。Fキー「電卓」またはパネルの「×」で
+         開閉する。計算は通常の電卓と同じ「演算子を押した時点で左側を
+         計算する」方式（連続計算対応）。状態はメモリ上だけに持ち、
+         保存はしない。 */
+      (function(){
+        "use strict";
+        var panel = document.getElementById("calcPanel");
+        var disp = document.getElementById("calcDisplay");
+        var expr = document.getElementById("calcExpr");
+        var openBtn = document.getElementById("fkCalc");
+        if (!panel || !disp || !openBtn) return;
+        var cur = "0";       /* 表示中の数値（文字列） */
+        var acc = null;      /* 計算途中の累計値 */
+        var op = null;       /* 保留中の演算子（+ - * /） */
+        var waiting = false; /* 演算子／＝の直後（次の数字で表示を置き換える） */
+        var error = false;
+        function opLabel(o){ return o === "*" ? "×" : o === "/" ? "÷" : o === "-" ? "−" : "＋"; }
+        function fmt(n){
+          if (typeof n !== "number" || !isFinite(n)) return "エラー";
+          var v = Math.round(n * 1e10) / 1e10;
+          if (Math.abs(v) >= 1e16) return "エラー";
+          return String(v);
+        }
+        function render(){
+          disp.textContent = cur;
+          expr.textContent = (acc !== null && op) ? fmt(acc) + " " + opLabel(op) : "";
+        }
+        function apply(a, b, o){
+          if (o === "+") return a + b;
+          if (o === "-") return a - b;
+          if (o === "*") return a * b;
+          if (o === "/") return b === 0 ? NaN : a / b;
+          return b;
+        }
+        function reset(){ cur = "0"; acc = null; op = null; waiting = false; error = false; render(); }
+        function showError(){ cur = "エラー"; acc = null; op = null; waiting = true; error = true; render(); }
+        function inputDigit(d){
+          if (error) reset();
+          if (waiting){ cur = d; waiting = false; }
+          else {
+            if (cur.replace(/[^0-9]/g, "").length >= 15) return;
+            cur = (cur === "0") ? d : (cur === "-0" ? "-" + d : cur + d);
+          }
+          render();
+        }
+        function inputDot(){
+          if (error) reset();
+          if (waiting){ cur = "0."; waiting = false; }
+          else if (cur.indexOf(".") < 0) cur += ".";
+          render();
+        }
+        function setOp(next){
+          if (error) reset();
+          var val = parseFloat(cur);
+          if (acc !== null && op && !waiting){
+            var r = apply(acc, val, op);
+            if (!isFinite(r)){ showError(); return; }
+            acc = r; cur = fmt(r);
+          } else if (acc === null){
+            acc = val;
+          }
+          op = next; waiting = true;
+          render();
+        }
+        function equals(){
+          if (error || acc === null || !op) return;
+          var val = parseFloat(cur);
+          var r = apply(acc, val, op);
+          var e = fmt(acc) + " " + opLabel(op) + " " + fmt(val) + " =";
+          if (!isFinite(r)){ showError(); expr.textContent = e; return; }
+          cur = fmt(r); acc = null; op = null; waiting = true;
+          render();
+          expr.textContent = e;
+        }
+        function back(){
+          if (error || waiting) return;
+          cur = cur.length > 1 ? cur.slice(0, -1) : "0";
+          if (cur === "-") cur = "0";
+          render();
+        }
+        function sign(){
+          if (error) return;
+          if (cur !== "0") cur = cur.charAt(0) === "-" ? cur.slice(1) : "-" + cur;
+          render();
+        }
+        function percent(){
+          if (error) return;
+          var v = parseFloat(cur);
+          if (isFinite(v)) cur = fmt(v / 100);
+          render();
+        }
+        function act(a){
+          if (a === "clear") reset();
+          else if (a === "back") back();
+          else if (a === "percent") percent();
+          else if (a === "sign") sign();
+          else if (a === "dot") inputDot();
+          else if (a === "eq") equals();
+          else if (a.indexOf("d:") === 0) inputDigit(a.slice(2));
+          else if (a.indexOf("op:") === 0) setOp(a.slice(3));
+        }
+        panel.querySelectorAll("[data-calc]").forEach(function(b){
+          b.addEventListener("click", function(){ act(b.getAttribute("data-calc")); });
+        });
+        function toggle(show){
+          var willShow = (typeof show === "boolean") ? show : panel.hidden;
+          panel.hidden = !willShow;
+          openBtn.classList.toggle("fk-on", willShow);
+        }
+        openBtn.addEventListener("click", function(){ toggle(); });
+        var closeBtn = document.getElementById("calcClose");
+        if (closeBtn) closeBtn.addEventListener("click", function(){ toggle(false); });
+        /* 電卓が開いている間だけキーボード入力を電卓に回す
+           （キャプチャ段階で処理し、他の画面のキー処理には渡さない） */
+        document.addEventListener("keydown", function(e){
+          if (panel.hidden) return;
+          var k = e.key, handled = true;
+          if (/^[0-9]$/.test(k)) inputDigit(k);
+          else if (k === "." || k === ",") inputDot();
+          else if (k === "+" || k === "-" || k === "*" || k === "/") setOp(k);
+          else if (k === "Enter" || k === "=") equals();
+          else if (k === "Backspace") back();
+          else if (k === "Escape") toggle(false);
+          else if (k === "%") percent();
+          else handled = false;
+          if (handled){ e.preventDefault(); e.stopPropagation(); }
+        }, true);
+        render();
+      })();
+    </script>
     <script>
       /* ================= アプリのバージョン =================
-         採番：Ver. 1.（通し更新回数）。前版まで通し44回、本版が45回目。
+         採番：Ver. 1.（通し更新回数）。前版まで通し57回、本版が58回目。
          今後の更新では、ここの2定数と HTML 側の初期表示文言
          （.app-ver／.app-updated の中身）をセットで上げること。
          起動時にこの定数が正として全表示箇所へ反映される。 */
-      var APP_VERSION = "Ver. 1.45";
+      var APP_VERSION = "Ver. 1.58";
       var APP_UPDATED = "2026年11月29日";
       window.__APP_VERSION = APP_VERSION;
       window.__APP_UPDATED = APP_UPDATED;
