@@ -1885,7 +1885,7 @@
             <button type="button" class="bevel menu-big-btn" id="btnOpHistory" aria-haspopup="dialog">操作履歴<span id="btnOpHistoryCount"></span></button>
             <button type="button" class="bevel menu-big-btn" id="btnEnd">終了</button>
           </div>
-          <p class="ver-note">Ver. 2.39：iPadで内蔵マップが正しく動作しない問題を修正しました。表示されていない画面の中で地図を初期化するとサイズが0のまま崩れてしまうため、地図は画面に表示されてサイズが決まってから初期化するようにしました。あわせて、各駅の緯度・経度データ（約240KB）を本体から別ファイル（assets/station-geo.js）に分離し、ページの表示時には読み込まず、内蔵マップを初めて開くときにだけその都度読み込むようにしました（GitHub Pages版でも、同じ場所に置いたデータファイルをその都度取得する構成です）。運賃計算に変更はありません。【GitHub版】画面下部の「全画面」ボタンで全画面表示ができます（対応ブラウザではブラウザの枠なしで表示し、非対応の環境では全画面風表示に切り替わります）。</p>
+          <p class="ver-note">Ver. 2.40：経路マップダイアログ（経路候補の「マップで確認」など）を開いた後、「閉じる」ボタンで閉じられなくなる問題を修正しました。原因は、ダイアログを操作するスクリプトがダイアログ本体のマークアップより前で実行されるため、閉じる操作の登録ができていなかったことです。閉じる操作はページの構築が終わった時点とダイアログを開く直前に登録するようにし、あわせてEscキーでも閉じられるようにしました。運賃計算に変更はありません。【GitHub版】画面下部の「全画面」ボタンで全画面表示ができます（対応ブラウザではブラウザの枠なしで表示し、非対応の環境では全画面風表示に切り替わります）。</p>
           <p class="menu-howto">一括発券の追加のしかた：<b>①</b> 各画面（乗車券・特急券・入場券・キロ数計算・乗車変更）で計算する → <b>②</b> 結果のそばの「一括発券に追加」を押す → <b>③</b> ここの「一括発券」ボタンで開く一括発券画面で、まとめて発券する。</p>
           <div class="queue-box" id="queueBox" hidden><h3>一括発券キュー（各画面の「一括発券に追加」で追加された件）</h3><ul id="queueList" style="margin:0;padding-left:20px;"></ul><button type="button" class="bevel" id="queueOpenBulk" style="min-height:42px;padding:0 16px;font-weight:900;margin-top:6px;">一括発券画面を開く</button></div>
         </div>
@@ -3921,6 +3921,10 @@
             <p class="preset-note">JR運賃検索シミュレーターの更新履歴です（新しい順）。現在のバージョンは <span class="app-ver">Ver. 2.35</span>（更新日：<span class="app-updated">2026年12月6日</span>）です。</p>
             <div class="hist-list">
               <div class="hist-item cur">
+                <div class="hist-head"><span class="hist-ver">Ver. 2.40</span><span class="hist-date">2026年12月6日</span></div>
+                <p>経路マップダイアログ（ワンタッチ通常の経路候補の「マップで確認」など）を開いた後、「閉じる」ボタンを押しても閉じられない問題を修正しました。原因は、ダイアログを操作するスクリプトがダイアログ本体のマークアップより前で実行されるため、ページ読み込み時点では「閉じる」ボタン等がまだ存在せず、閉じる操作の登録ができていなかったことです（開く操作は、押した時点であらためて要素を取得するため開けていました）。閉じる操作は、ページの構築が終わった時点とダイアログを開く直前に登録するようにし、あわせてEscキーでも閉じられるようにしました。運賃計算・経路探索の結果に変更はありません。GitHub Pages版も同じ index.html を使うため、この修正はGitHub版へ index.html を差し替えればそのまま反映されます。</p>
+              </div>
+              <div class="hist-item">
                 <div class="hist-head"><span class="hist-ver">Ver. 2.39</span><span class="hist-date">2026年12月6日</span></div>
                 <p>iPadで内蔵マップが正しく動作しない問題を修正しました。原因は、経路検索画面などが表示されていない状態でも地図の初期化が走ることがあり、その場合は地図コンテナの幅・高さが0のまま初期化されて表示が崩れていたことです。地図は、コンテナが実際に表示されてサイズが決まってから初期化し、画面切替やダイアログの開閉に合わせて初期化をやり直すようにしました。あわせて、各駅の緯度・経度データ（STATION_GEO、約240KB）を本体（index.html）から別ファイル assets/station-geo.js に分離し、ページを開いた時点では読み込まず、内蔵マップを初めて表示するときにだけその都度読み込む方式に変えました。これにより初期表示が軽くなります。GitHub Pages版でも、index.html と同じリポジトリの assets/ に station-geo.js を置けば、公開ページからその都度取得して使う構成になります（サーバー側の処理は不要です）。座標データの中身、運賃計算・経路探索の結果に変更はありません。</p>
               </div>
@@ -27251,6 +27255,7 @@
         function closeDlg(){ var ov = $("routeMapOverlay"); if (ov) ov.hidden = true; destroyGeoMap("dlg"); }
         window.__openRouteMapDialog = function(o){
           var ov = $("routeMapOverlay"); if (!ov || !o || !o.path || !o.path.length) return;
+          bindDlg();
           $("rmDlgTitle").textContent = o.title || "経路マップ";
           $("rmDlgBox").innerHTML = renderMapHTML(o.path, { km: o.km });
           var fromN = stName(o.path[0]), toN = stName(o.path[o.path.length - 1]);
@@ -27261,10 +27266,26 @@
           ov.hidden = false;
           mountGeoMap("dlg", "rmDlgGeoMap", "rmDlgGeoNote", o.path, o.km);
         };
-        var dlgClose = $("rmDlgClose"); if (dlgClose) dlgClose.addEventListener("click", closeDlg);
-        var dlgOv = $("routeMapOverlay"); if (dlgOv) dlgOv.addEventListener("click", function(e){ if (e.target === this) closeDlg(); });
-        var dlgSel = $("rmDlgSelect");
-        if (dlgSel) dlgSel.addEventListener("click", function(){ var f = dlgOnSelect; closeDlg(); if (f) f(); });
+        /* 閉じる操作の登録は遅延バインドにする（Ver. 2.40で修正）。
+           このスクリプトは #routeMapOverlay のマークアップより前に
+           実行されるため、ここで直接 addEventListener すると要素が
+           まだ存在せず登録されず、ダイアログが開いたまま閉じられなく
+           なっていた（開く処理はクリック時に要素を取り直すので開けた）。
+           DOM 構築後と、ダイアログを開く直前の両方で bindDlg() を
+           呼び、要素が揃った時点で一度だけ登録する。 */
+        var dlgBound = false;
+        function bindDlg(){
+          if (dlgBound) return;
+          var dlgClose = $("rmDlgClose"), dlgOv2 = $("routeMapOverlay"), dlgSel = $("rmDlgSelect");
+          if (!dlgClose || !dlgOv2 || !dlgSel) return;
+          dlgBound = true;
+          dlgClose.addEventListener("click", closeDlg);
+          dlgOv2.addEventListener("click", function(e){ if (e.target === this) closeDlg(); });
+          dlgSel.addEventListener("click", function(){ var f = dlgOnSelect; closeDlg(); if (f) f(); });
+          document.addEventListener("keydown", function(e){ if ((e.key === "Escape" || e.key === "Esc") && !dlgOv2.hidden) closeDlg(); });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindDlg);
+        else bindDlg();
       })();
     </script>
     <div id="routeMapOverlay" hidden role="dialog" aria-modal="true" aria-label="経路マップ">
@@ -27291,7 +27312,7 @@
          今後の更新では、ここの2定数と HTML 側の初期表示文言
          （.app-ver／.app-updated の中身）をセットで上げること。
          起動時にこの定数が正として全表示箇所へ反映される。 */
-      var APP_VERSION = "Ver. 2.39";
+      var APP_VERSION = "Ver. 2.40";
       var APP_UPDATED = "2026年12月6日";
       window.__APP_VERSION = APP_VERSION;
       window.__APP_UPDATED = APP_UPDATED;
